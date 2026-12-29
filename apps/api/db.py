@@ -1,3 +1,4 @@
+import certifi
 import os
 from sqlalchemy import JSON,Column,String,MetaData,Table,create_engine
 from sqlalchemy.engine import make_url
@@ -5,7 +6,7 @@ from sqlalchemy.engine import make_url
 def connect(url):
     parsed=make_url(url)
     if parsed.get_backend_name()=="postgresql":
-        parsed=parsed.set(drivername="postgresql+psycopg").update_query_dict({"sslmode":"verify-full","sslrootcert":"system","connect_timeout":"5"})
+        parsed=parsed.set(drivername="postgresql+psycopg").update_query_dict({"sslmode":"verify-full","sslrootcert":certifi.where(),"connect_timeout":"5"})
         return create_engine(parsed,pool_pre_ping=True,pool_size=2,max_overflow=1,pool_timeout=3,pool_recycle=240,connect_args={"prepare_threshold":None},hide_parameters=True)
     if parsed.get_backend_name()=="sqlite" and not os.getenv("RENDER"):
         return create_engine(parsed,hide_parameters=True)
