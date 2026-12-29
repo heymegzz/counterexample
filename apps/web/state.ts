@@ -2,7 +2,7 @@ import {useEffect,useState,useRef} from 'react'
 import {start} from '../../packages/browser-engine/client'
 import type {Config,Report} from '../../packages/browser-engine/types'
 import cases from '../../examples/cases.json'
-export const examples=cases as Config[]
+export const examples=cases.map(c=>({...c,data:Object.fromEntries(Object.entries(c.data))})) as Config[]
 export const repo='https://github.com/heymegzz/counterexample'
 export function read<T>(key:string,d:T):T{
  try{return JSON.parse(localStorage.getItem('ce:'+key)??'null')??d}catch{return d}
