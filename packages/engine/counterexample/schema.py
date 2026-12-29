@@ -12,14 +12,14 @@ def identifier(name):
 def schema(sql: str) -> dict:
     if not 1<=len(sql)<=12000:
         raise ValueError("Provide up to 12 KB of CREATE TABLE declarations")
-    tables={}
+    tables: dict={}
     for stmt in parse(sql,read="duckdb"):
         if not isinstance(stmt,e.Create) or stmt.kind!="TABLE" or not isinstance(stmt.this,e.Schema) or stmt.expression:
             raise ValueError("Expected CREATE TABLE with explicit columns")
         name=identifier(stmt.this.this.name)
         if name in tables or len(tables)>=8:
             raise ValueError("Duplicate table or more than eight tables")
-        columns={}
+        columns: dict={}
         keys=[]
         refs=[]
         for item in stmt.this.expressions:
@@ -60,7 +60,7 @@ def schema(sql: str) -> dict:
 
 
 def order(tables: dict) -> dict:
-    result={}
+    result: dict={}
     while len(result)<len(tables):
         for name,t in tables.items():
             if name in result:

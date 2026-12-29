@@ -6,7 +6,7 @@ def values(kind: str, hints: list, index: int) -> list:
     if kind=="BOOLEAN":
         return [True,False]
     if kind in ("DATE","TIMESTAMP"):
-        days=[]
+        days: list[str]=[]
         for v in [*hints,"2025-01-01"]:
             try:
                 day=date.fromisoformat(str(v))
@@ -18,7 +18,7 @@ def values(kind: str, hints: list, index: int) -> list:
         return [v for v in hints if isinstance(v,str)]+["completed","cancelled","A","B","",f"user{index}"]
     precision=int(kind.split(",")[1][:-1]) if "," in kind else 0
     step=Decimal(1).scaleb(-precision)
-    nums=[]
+    nums: list=[]
     for v in hints:
         try:
             num=Decimal(str(v))
