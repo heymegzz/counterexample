@@ -1,0 +1,150 @@
+{
+  "machine": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.5",
+  "versions": {
+    "duckdb": "2.0.1",
+    "sqlglot": "30.41.0",
+    "scikit-learn": "1.10.0"
+  },
+  "mutations": 154,
+  "controls": 14,
+  "seeds": [
+    42,
+    97
+  ],
+  "budget": 12,
+  "detected": 273,
+  "runs": 308,
+  "falsePositives": 0,
+  "medianMs": 28.790792101062834,
+  "p95Ms": 110.76174096670002,
+  "meanCases": 3.7948717948717947,
+  "reduction": 0.3905982905982906,
+  "byFamily": {
+    "distinct": [
+      21,
+      42
+    ],
+    "empty": [
+      42,
+      42
+    ],
+    "group": [
+      21,
+      28
+    ],
+    "logic": [
+      14,
+      14
+    ],
+    "null": [
+      42,
+      42
+    ],
+    "predicate": [
+      42,
+      42
+    ],
+    "sign": [
+      35,
+      42
+    ],
+    "threshold": [
+      56,
+      56
+    ]
+  },
+  "repeatable": 133,
+  "experiments": {
+    "validation": [
+      {
+        "name": "random",
+        "runs": 56,
+        "found": 56,
+        "mean": 2.4107142857142856,
+        "medianMs": 19.6392914513126,
+        "inferenceMs": 0.0023728228240673032
+      },
+      {
+        "name": "heuristic",
+        "runs": 56,
+        "found": 56,
+        "mean": 1.0714285714285714,
+        "medianMs": 10.079125524498522,
+        "inferenceMs": 0.0016443996823259763
+      },
+      {
+        "name": "logistic",
+        "runs": 56,
+        "found": 56,
+        "mean": 1.4642857142857142,
+        "medianMs": 10.492416506167501,
+        "inferenceMs": 0.04045901628809848,
+        "trainMs": 45.06375000346452
+      },
+      {
+        "name": "forest",
+        "runs": 56,
+        "found": 56,
+        "mean": 3.2857142857142856,
+        "medianMs": 38.09987544082105,
+        "inferenceMs": 0.9567239342556734,
+        "trainMs": 26.27208293415606
+      },
+      {
+        "name": "boost",
+        "runs": 56,
+        "found": 56,
+        "mean": 2.9107142857142856,
+        "medianMs": 25.436854048166424,
+        "inferenceMs": 0.10109974703352366,
+        "trainMs": 57.51545901875943
+      }
+    ],
+    "test": [
+      {
+        "name": "random",
+        "runs": 70,
+        "found": 56,
+        "mean": 3.8392857142857144,
+        "medianMs": 31.23110393062234,
+        "inferenceMs": 0.0018934353387781552
+      },
+      {
+        "name": "heuristic",
+        "runs": 70,
+        "found": 56,
+        "mean": 2.875,
+        "medianMs": 19.151666550897062,
+        "inferenceMs": 0.0015066537473882949
+      },
+      {
+        "name": "logistic",
+        "runs": 70,
+        "found": 56,
+        "mean": 2.375,
+        "medianMs": 18.823479069396853,
+        "inferenceMs": 0.04537741021652307,
+        "trainMs": 4.7344580525532365
+      },
+      {
+        "name": "forest",
+        "runs": 70,
+        "found": 56,
+        "mean": 6.125,
+        "medianMs": 49.48152258293703,
+        "inferenceMs": 0.9226232301443815,
+        "trainMs": 27.483333949930966
+      },
+      {
+        "name": "boost",
+        "runs": 70,
+        "found": 56,
+        "mean": 4.625,
+        "medianMs": 39.53254094813019,
+        "inferenceMs": 0.09818691926609192,
+        "trainMs": 56.992834084667265
+      }
+    ]
+  }
+}
