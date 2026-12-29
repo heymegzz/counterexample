@@ -27,7 +27,7 @@ export function tables(ddl:string){
  default:throw Error('Unsupported constraint '+c.type)
  }}
  for(const c of s.columns){
- if(c.kind!=='column'||c.dataType.schema)throw Error('Use ordinary columns')
+ if(c.kind!=='column'||!('name' in c.dataType)||c.dataType.schema)throw Error('Use ordinary columns')
  const col=name(c.name.name),kind=c.dataType.name.toUpperCase()
  if(!/^(INT|INTEGER|BIGINT|DECIMAL|VARCHAR|DATE|TIMESTAMP|BOOLEAN)$/.test(kind)||t.columns.some(a=>a.id===col)||t.columns.length>=24)throw Error('Unsupported type or duplicate column '+col)
  c.constraints?.forEach(k=>constraint(k,[col]))
