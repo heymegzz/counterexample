@@ -1,7 +1,7 @@
 import {lazy,Suspense,useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {BrowserRouter,Link,NavLink,Routes,Route,useLocation} from 'react-router-dom'
-import {Moon,Sun,Menu,History,Settings,Github,ArrowUpRight} from 'lucide-react'
+import {Moon,Sun,Menu,History,Settings,CodeXml,ArrowUpRight} from 'lucide-react'
 import {Intro,Library} from './demo'
 import {Personal} from './Personal'
 import {Guide} from './Docs'
@@ -14,7 +14,7 @@ const Bench=lazy(()=>import('./Bench'))
 const Playground=lazy(()=>import('./Playground'))
 function App(){
  const location=useLocation()
- const [dark,theme]=useState(read('theme','light')==='dark')
+ const [dark,theme]=useState(read<string>('theme','light')==='dark')
  const [open,toggle]=useState(false)
  const [source,status]=useState('Bundled catalog')
  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';save('theme',dark?'dark':'light')},[dark])
@@ -32,7 +32,7 @@ function App(){
  return <>
  <header><div className="wrap nav"><Link to="/" className="brand"><img width="32" height="32" src={dark?'/dark.svg':'/mark.svg'} alt=""/>Counterexample</Link>
  <nav className={open?'open':''}>{['Playground','Examples','Benchmarks','Docs'].map(n=><NavLink key={n} to={'/'+n.toLowerCase()}>{n}</NavLink>)}</nav>
- <div className="links"><a href={repo} aria-label="GitHub"><Github/><span>GitHub</span><ArrowUpRight/></a>
+ <div className="links"><a href={repo} aria-label="GitHub"><CodeXml/><span>GitHub</span><ArrowUpRight/></a>
  <NavLink to="/history" aria-label="History"><History/></NavLink><NavLink to="/settings" aria-label="Settings"><Settings/></NavLink>
  <button className="icon" aria-label="Toggle theme" onClick={()=>theme(!dark)}>{dark?<Sun/>:<Moon/>}</button>
  <button className="icon menu" aria-expanded={open} aria-label="Navigation" onClick={()=>toggle(!open)}><Menu/></button></div>
