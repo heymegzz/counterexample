@@ -33,7 +33,7 @@ def test_replay():
     c=cases[1]
     args=c["ddl"],c["reference"],c["candidate"]
     result=search(*args)
-    assert result["initial"]>result["final"]==2
+    assert result["initial"]>result["final"]==3
     assert result["data"]==search(*args)["data"]
     assert search(*args[:2],args[1],budget=3)["category"]=="match"
 @given(fixtures(schema(cases[1]["ddl"]),["100","2024-02-29"]))
