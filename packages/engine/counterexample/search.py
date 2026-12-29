@@ -28,7 +28,14 @@ def search(ddl,reference,candidate,seed=42,budget=16,rows=4,ordered=False,tolera
     tested=0
     def check(data):
         try:
-            return compare(ddl,data,reference,candidate,ordered,tolerance)["category"]
+            out=compare(ddl,data,reference,candidate,ordered,tolerance)
+            if out["category"]=="changed" and len(out["left"]["rows"])==len(out["right"]["rows"])==1:
+                a,b=out["left"]["rows"][0],out["right"]["rows"][0]
+                if len(a)==1 and numeric(out["left"]["types"][0]):
+                    if a[0] is None or b[0] is None:
+                        return "null-left" if a[0] is None else "null-right"
+                    return "increase" if a[0]<b[0] else "decrease"
+            return out["category"]
         except (duckdb.ConstraintException,duckdb.ConversionException):
             return "invalid"
     for index in range(budget):
