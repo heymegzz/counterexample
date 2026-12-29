@@ -1,0 +1,50 @@
+import {useState} from 'react'
+import {Download,Copy} from 'lucide-react'
+import type {Config,Report,Step} from '../../packages/browser-engine/types'
+import {Dataset,Output} from './table'
+
+export function Export({c,s}:{c:Config,s:Step}){
+ const [kind,choose]=useState('JSON'),[message,note]=useState(''),[model,name]=useState('candidate')
+ async function output(copy:boolean){
+ try{
+ const {artifact}=await import('../../packages/browser-engine/export')
+ const body=artifact(c,s,kind,model)
+ if(kind==='JSON'){
+ const {start}=await import('../../packages/browser-engine/client')
+ const r=await start(JSON.parse(body),true).promise
+ if(r.steps[0]?.signature!==s.signature)throw Error('Replay changed the failure')
+ }
+ if(copy)await navigator.clipboard.writeText(body)
+ else{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([body],{type:'text/plain'}))
+ a.download='counterexample.'+({JSON:'json',SQL:'sql',Pytest:'py',dbt:'yml'} as Record<string,string>)[kind]
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
+ note((kind==='JSON'?'Replay verified · ':'')+(copy?'Copied':'Downloaded'))
+ }catch(e){note(String(e))}
+ }
+ return <div className="actions"><select aria-label="Export format" value={kind} onChange={e=>{choose(e.target.value);note('')}}>{['JSON','SQL',...(['Invariant','Metamorphic'].includes(c.mode||'')?[]:['Pytest','dbt'])].map(v=><option key={v}>{v}</option>)}</select>
+ {kind==='dbt'&&<input aria-label="dbt model" value={model} onChange={e=>name(e.target.value)}/>}
+ <button onClick={()=>output(false)}><Download/> Export</button><button onClick={()=>output(true)}><Copy/> Copy</button><small role="status">{message}</small></div>
+}
+export function Evidence({r,c}:{r:Report,c:Config}){
+ const [tab,select]=useState('Difference'),[index,set]=useState(r.steps.length-1)
+ const s=r.steps[index]
+ const size=(step:Step)=>Object.values(step.data).flat().length
+ const first=r.steps[0],last=r.steps.at(-1)
+ return <section className="panel evidence" aria-live="polite">
+ <div className="toolbar"><h3 className={r.outcome.includes('found')&&first?.signature!=='match'?'bad':''}>{r.outcome}</h3><small>{r.tested} tested · {r.skipped} skipped · {r.ms} ms · seed {c.seed}</small></div>
+ <div className="tabs">{['Difference','Fixture','Reduction','Analysis','Export'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>select(t)}>{t}</button>)}</div>
+ {s&&<>
+ {tab==='Difference'&&<><p>{s.signature} · {s.missing.length} reference only · {s.extra.length} candidate only</p><div className="split"><Output title={s.transformed?'Expected after change':c.mode==='Invariant'?'Query output':'Reference'} value={s.left} marked={s.missing}/><Output title={s.transformed?'After change':c.mode==='Invariant'?'Assertion':'Candidate'} value={s.right} marked={s.extra}/></div>
+ <p>{r.reason||'Finite samples cannot prove equivalence.'}</p></>}
+ {tab==='Fixture'&&<><Dataset data={s.data}/>{s.transformed&&<><h3>After transformation</h3><Dataset data={s.transformed}/></>}</>}
+ {tab==='Reduction'&&<><p>{size(first)} → {size(last!)} rows · {Math.round(100*(1-size(last!)/Math.max(1,size(first))))}% removed · {r.iterations} probes · best observed fixture</p>
+ <div className="actions">{r.steps.map((step,i)=><button aria-pressed={index===i} key={i} onClick={()=>set(i)}>Step {i} · {size(step)} rows</button>)}</div><Dataset data={s.data}/><div className="split"><Output title="Reference" value={s.left} marked={s.missing}/><Output title="Candidate" value={s.right} marked={s.extra}/></div></>}
+ {tab==='Export'&&<><p>Step {index} · {size(s)} rows. JSON exports run again before download.</p><Export c={c} s={s}/></>}
+ </>}
+ {tab==='Analysis'&&<><p>Literal targets · {r.hints.join(', ')||'none'}</p>{r.analysis.map((v,i)=><pre key={i}>{v}</pre>)}</>}
+ </section>
+}
