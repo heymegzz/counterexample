@@ -1,0 +1,63 @@
+{
+  "id": "fanout",
+  "title": "Revenue counted twice",
+  "why": "A payment is a child record. Each match repeats the entire order.",
+  "reference": "SELECT SUM(amount) AS revenue FROM orders",
+  "candidate": "SELECT SUM(amount) AS revenue FROM orders o JOIN payments p ON o.id = p.order_id",
+  "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);CREATE TABLE payments (id INTEGER PRIMARY KEY, order_id INTEGER REFERENCES orders(id), paid INTEGER NOT NULL);",
+  "data": {
+    "orders": [
+      {
+        "id": 1,
+        "customer": "A",
+        "amount": 100,
+        "status": "completed",
+        "placed": "2025-01-01"
+      }
+    ],
+    "payments": [
+      {
+        "id": 1,
+        "order_id": 1,
+        "paid": 50
+      },
+      {
+        "id": 2,
+        "order_id": 1,
+        "paid": 50
+      }
+    ]
+  },
+  "seed": 42,
+  "budget": 16,
+  "rows": 4,
+  "version": 1,
+  "engine": "0.1.0",
+  "expectedOutput": {
+    "columns": [
+      "revenue"
+    ],
+    "types": [
+      "HUGEINT"
+    ],
+    "rows": [
+      [
+        100
+      ]
+    ]
+  },
+  "observed": {
+    "columns": [
+      "revenue"
+    ],
+    "types": [
+      "HUGEINT"
+    ],
+    "rows": [
+      [
+        200
+      ]
+    ]
+  },
+  "signature": "changed"
+}
