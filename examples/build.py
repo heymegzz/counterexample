@@ -30,3 +30,12 @@ add("outer","Lost unpaid orders","Filtering the right side after the join remove
     "o.id FROM orders o LEFT JOIN payments p ON o.id=p.order_id AND paid > 0",
     "o.id FROM orders o LEFT JOIN payments p ON o.id=p.order_id WHERE paid > 0",
     dict(orders=[order(1)],payments=[]),orders+payments)
+twins=dict(orders=[order(1),order(2)])
+total="SUM(amount) FROM orders"
+add("distinct","Two identical prices","DISTINCT removes a legitimate second order.",total,"SUM(DISTINCT amount) FROM orders",twins)
+add("date","Missing the opening day","A strict lower bound excludes January 1.",total+" WHERE placed >= DATE '2025-01-01'",total+" WHERE placed > DATE '2025-01-01'",dict(orders=[order(1)]))
+add("names","Names are not identifiers","Two entities share one display name.","id, SUM(amount) FROM orders GROUP BY id","MIN(id), SUM(amount) FROM orders GROUP BY customer",twins)
+add("cancel","Cancelled revenue","A missing predicate admits cancelled orders.",total+" WHERE status = 'completed'",total,dict(orders=[order(1,status="cancelled")]))
+add("empty","NULL on empty input","SUM has no non-null input. The contract requires zero.","COALESCE(SUM(amount),0) FROM orders",total,dict(orders=[]))
+add("refund","Refund sign lost","ABS converts a reversal into revenue.",total,"SUM(ABS(amount)) FROM orders",dict(orders=[order(1,-50)]))
+add("logic","AND before OR","The completed branch bypasses the amount filter.","id FROM orders WHERE (status='completed' OR status='pending') AND amount>100","id FROM orders WHERE status='completed' OR status='pending' AND amount>100",dict(orders=[order(1,50)]))
