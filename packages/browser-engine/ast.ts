@@ -27,7 +27,14 @@ export function inspect(sql: string) {
   function visit(node: unknown) {
     if (!node || typeof node !== 'object') return
     if (++size > 400) throw Error('Query exceeds AST limit')
-    const x = node as Record<string, any>
+    const x = node as Record<string, unknown> & {
+      type?: string
+      name: { name: string; alias?: string; schema?: string }
+      to: { name: string }
+      function: { name: string; schema?: string }
+      join?: { type: string }
+      value?: unknown
+    }
     if (
       x.type &&
       ![
@@ -65,9 +72,9 @@ export function inspect(sql: string) {
       !/^(date|timestamp|int|integer|bigint|decimal|numeric|varchar|boolean)$/i.test(x.to.name)
     )
       throw Error('Unsupported cast')
-    if (x.type === 'ref' && /^(current_|today|now|localtime)/i.test(x.name))
+    if (x.type === 'ref' && /^(current_|today|now|localtime)/i.test(String(x.name)))
       throw Error('Use a deterministic literal')
-    if (['integer', 'numeric', 'string'].includes(x.type)) hints.push(String(x.value))
+    if (['integer', 'numeric', 'string'].includes(x.type || '')) hints.push(String(x.value))
     if (x.type === 'table')
       structure.push(
         (x.join?.type ?? 'FROM') +

@@ -19,12 +19,15 @@ export function tables(ddl: string) {
       throw Error('Repeated name or more than 8 tables')
     const t: Table = { id, columns: [], refs: [], sql: toSql.statement(s) }
     const keys = new Set<string>()
-    function constraint(c: Record<string, any>, cols: string[]) {
+    function constraint(
+      c: import('pgsql-ast-parser').ColumnConstraint | import('pgsql-ast-parser').TableConstraint,
+      cols: string[],
+    ) {
       const ids = (xs: { name: string }[]) => xs.map((x) => name(x.name))
       switch (c.type) {
         case 'primary key':
         case 'unique':
-          ;(c.columns ? ids(c.columns) : cols).forEach((k: string) => keys.add(k))
+          ;('columns' in c ? ids(c.columns) : cols).forEach((k: string) => keys.add(k))
           break
         case 'not null':
         case 'null':
@@ -33,7 +36,7 @@ export function tables(ddl: string) {
         case 'foreign key':
           if (!c.foreignColumns || c.foreignTable.schema) throw Error('Specify the parent key')
           t.refs.push({
-            local: c.localColumns ? ids(c.localColumns) : cols,
+            local: 'localColumns' in c ? ids(c.localColumns) : cols,
             parent: name(c.foreignTable.name),
             remote: ids(c.foreignColumns),
           })

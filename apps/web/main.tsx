@@ -23,7 +23,9 @@ function App() {
     save('theme', dark ? 'dark' : 'light')
   }, [dark])
   useEffect(() => {
-    const base = import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? 'https://counterexample-catalog.onrender.com' : '')
+    const base =
+      import.meta.env.VITE_API_URL ??
+      (import.meta.env.PROD ? 'https://counterexample-catalog.onrender.com' : '')
     if (!base) return
     const controller = new AbortController()
     fetch(base + '/api/v1/examples?limit=15', {
@@ -32,9 +34,23 @@ function App() {
       .then((r) => r.json())
       .then((data) => {
         if (!Array.isArray(data) || data.length !== examples.length) throw Error()
-        const ordered = examples.map(item=>data.find(row=>row.id===item.id))
-        if(ordered.some((row,i)=>row?.ddl!==examples[i].ddl || row?.reference!==examples[i].reference || row?.candidate!==examples[i].candidate))throw Error()
-        setCatalog(ordered.map((row,i)=>({...examples[i],title:String(row.title),why:String(row.why)})))
+        const ordered = examples.map((item) => data.find((row) => row.id === item.id))
+        if (
+          ordered.some(
+            (row, i) =>
+              row?.ddl !== examples[i].ddl ||
+              row?.reference !== examples[i].reference ||
+              row?.candidate !== examples[i].candidate,
+          )
+        )
+          throw Error()
+        setCatalog(
+          ordered.map((row, i) => ({
+            ...examples[i],
+            title: String(row.title),
+            why: String(row.why),
+          })),
+        )
         status('API online · ' + data.length + ' examples')
       })
       .catch(() => status('Bundled catalog · API unavailable'))

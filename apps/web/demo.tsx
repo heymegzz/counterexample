@@ -199,7 +199,13 @@ export function Intro() {
     </>
   )
 }
-export function Library({ subset = examples.map((_, i) => i), catalog=examples }: { subset?: number[], catalog?:typeof examples }) {
+export function Library({
+  subset = examples.map((_, i) => i),
+  catalog = examples,
+}: {
+  subset?: number[]
+  catalog?: typeof examples
+}) {
   return (
     <div className="library">
       {subset.map((i) => {
