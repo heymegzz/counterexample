@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test'
-import cases from '../../examples/cases.json'
+import cases from '../../examples/cases.json' with { type: 'json' }
 import fs from 'node:fs'
 
 test('disclose the joined customer, run and reduce, export then replay',async({page})=>{
@@ -42,14 +42,14 @@ test('cancel and recover, edit identical SQL and reject mutation',async({page})=
  await page.locator('.pagehead .primary').click()
  await expect(page.getByRole('status').filter({hasText:/DuckDB/})).toBeVisible()
  await page.keyboard.press('Escape')
- await expect(page.getByRole('alert')).toContainText('Cancelled')
+ await expect(page.locator('pre[role=alert]')).toContainText('Cancelled')
  await page.getByLabel('budget').fill('3')
  await page.keyboard.press('Control+Enter')
  await expect(page.locator('.evidence')).toContainText(/No differences/)
  await editor.fill('DELETE FROM orders')
  await page.keyboard.press('Control+Enter')
- await expect(page.getByRole('alert')).toContainText(/SELECT/)
- await page.reload()
+ await expect(page.locator('pre[role=alert]')).toContainText(/SELECT/)
+ await page.goto('/playground')
  await expect(page.locator('.cm-content').last()).toContainText('DELETE')
 })
 
