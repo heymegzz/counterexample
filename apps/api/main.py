@@ -62,3 +62,23 @@ def ready():
 @api.get("/api/v1/version")
 def version():
     return {"version":api.version,"scope":"metadata"}
+def catalog_route(kind:str):
+    base="/api/v1/"+kind
+    @api.get(base,name="list_"+kind)
+    def listing(limit:int=Query(15,ge=1,le=50),offset:int=Query(0,ge=0,le=10000)):
+        with engine.connect() as conn:
+            return conn.execute(select(catalog.c.payload).where(catalog.c.kind==kind).order_by(catalog.c.slug).offset(offset).limit(limit)).scalars().all()
+
+    @api.get(base+"/{slug}",name="get_"+kind)
+    def detail(slug:str):
+        import re
+        if not re.fullmatch("[a-z0-9-]{1,80}",slug):
+            raise HTTPException(422,"Invalid catalog identifier")
+        with engine.connect() as conn:
+            result=conn.execute(select(catalog.c.payload).where(catalog.c.kind==kind,catalog.c.slug==slug)).scalar()
+            if result is None:
+                raise HTTPException(404,"Entry not found")
+            return result
+
+for category in ("examples","benchmarks"):
+    catalog_route(category)
