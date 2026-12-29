@@ -14,7 +14,7 @@ def analyze(sql: str) -> dict:
     if len(nodes)>400 or re.search(r"[$;]|/\*|--|::",sql.rstrip().removesuffix(";")):
         raise ValueError("Unsupported syntax or complexity")
     for n in nodes:
-        if isinstance(n,(e.Into,e.Command,e.SetOperation,e.Sample,e.Limit,e.Offset,e.Pivot,e.Unnest,e.Lock)) or isinstance(n,e.With) and n.args.get("recursive"):
+        if isinstance(n,(e.Into,e.Command,e.SetOperation,e.TableSample,e.Limit,e.Offset,e.Pivot,e.Unnest,e.Lock)) or isinstance(n,e.With) and n.args.get("recursive"):
             raise ValueError(f"Unsupported or ambiguous {n.key}")
         if isinstance(n,e.Table) and (not isinstance(n.this,e.Identifier) or n.db or n.catalog):
             raise ValueError("Local table identifiers only")
