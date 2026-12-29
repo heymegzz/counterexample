@@ -1,7 +1,8 @@
 from alembic import context
-from apps.api.db import engine,metadata
+
+from apps.api.db import engine, metadata
 
 with engine.connect() as connection:
-    context.configure(connection=connection,target_metadata=metadata)
+    context.configure(connection=connection, target_metadata=metadata)
     with context.begin_transaction():
         context.run_migrations()
