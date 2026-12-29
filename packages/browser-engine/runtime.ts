@@ -6,7 +6,7 @@ import type {Data,Result} from './types'
 
 export async function open(model:Table[]){
  const db=await duck.createDuckDB({mvp:{mainModule:wasm,mainWorker:''}},new duck.VoidLogger(),duck.BROWSER_RUNTIME)
- await db.instantiate()
+ await db.instantiate(()=>{})
  db.open({allowUnsignedExtensions:false,query:{castBigIntToDouble:false,castDecimalToDouble:false}})
  const conn=db.connect()
  const run=(sql:string)=>conn.query(sql)
