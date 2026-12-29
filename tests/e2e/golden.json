@@ -1,0 +1,206 @@
+[
+  {
+    "id": "attribution",
+    "reference": [
+      [
+        "a",
+        "500"
+      ],
+      [
+        "b",
+        "500"
+      ]
+    ],
+    "candidate": [
+      [
+        "a",
+        "1000"
+      ]
+    ]
+  },
+  {
+    "id": "fanout",
+    "reference": [
+      [
+        "100"
+      ]
+    ],
+    "candidate": [
+      [
+        "200"
+      ]
+    ]
+  },
+  {
+    "id": "null",
+    "reference": [
+      [
+        "1"
+      ]
+    ],
+    "candidate": []
+  },
+  {
+    "id": "count",
+    "reference": [
+      [
+        "1"
+      ]
+    ],
+    "candidate": [
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "outer",
+    "reference": [
+      [
+        "1"
+      ]
+    ],
+    "candidate": []
+  },
+  {
+    "id": "distinct",
+    "reference": [
+      [
+        "1000"
+      ]
+    ],
+    "candidate": [
+      [
+        "500"
+      ]
+    ]
+  },
+  {
+    "id": "date",
+    "reference": [
+      [
+        "500"
+      ]
+    ],
+    "candidate": [
+      [
+        null
+      ]
+    ]
+  },
+  {
+    "id": "names",
+    "reference": [
+      [
+        "1",
+        "500"
+      ],
+      [
+        "2",
+        "500"
+      ]
+    ],
+    "candidate": [
+      [
+        "1",
+        "1000"
+      ]
+    ]
+  },
+  {
+    "id": "cancel",
+    "reference": [
+      [
+        null
+      ]
+    ],
+    "candidate": [
+      [
+        "500"
+      ]
+    ]
+  },
+  {
+    "id": "empty",
+    "reference": [
+      [
+        "0"
+      ]
+    ],
+    "candidate": [
+      [
+        null
+      ]
+    ]
+  },
+  {
+    "id": "refund",
+    "reference": [
+      [
+        "-50"
+      ]
+    ],
+    "candidate": [
+      [
+        "50"
+      ]
+    ]
+  },
+  {
+    "id": "logic",
+    "reference": [],
+    "candidate": [
+      [
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "bridge",
+    "reference": [
+      [
+        "1"
+      ]
+    ],
+    "candidate": [
+      [
+        "2"
+      ]
+    ]
+  },
+  {
+    "id": "sort",
+    "reference": [
+      [
+        "1"
+      ],
+      [
+        "2"
+      ]
+    ],
+    "candidate": [
+      [
+        "1"
+      ],
+      [
+        "2"
+      ]
+    ]
+  },
+  {
+    "id": "ai",
+    "reference": [
+      [
+        "1"
+      ],
+      [
+        "2"
+      ]
+    ],
+    "candidate": [
+      [
+        "1"
+      ]
+    ]
+  }
+]
