@@ -43,5 +43,5 @@ add("bridge","Overlapping memberships","Two tags point to the same order. Count 
 add("sort","Newest first","The ordering contract reverses the identifier sequence.","id FROM orders ORDER BY id DESC","id FROM orders ORDER BY id",twins,ordered=True)
 add("ai","Generated SQL misses ties","A single order masks the error. The candidate returns just one tied order.",
     "id FROM orders WHERE amount = (SELECT MAX(amount) FROM orders)",
-    "MIN(id) FROM orders WHERE amount = (SELECT MAX(amount) FROM orders) HAVING COUNT(*) > 0",twins,mode="AI evaluation",question="Which orders share the highest value?")
+    "id FROM orders WHERE amount = (SELECT MAX(amount) FROM orders) AND id = (SELECT MIN(id) FROM orders)",twins,mode="AI evaluation",question="Which orders share the highest value?")
 Path(__file__).with_name("cases.json").write_text(json.dumps(cases,indent=2)+"\n")

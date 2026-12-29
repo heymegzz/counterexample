@@ -383,7 +383,7 @@
     "title": "Generated SQL misses ties",
     "why": "A single order masks the error. The candidate returns just one tied order.",
     "reference": "SELECT id FROM orders WHERE amount = (SELECT MAX(amount) FROM orders)",
-    "candidate": "SELECT MIN(id) FROM orders WHERE amount = (SELECT MAX(amount) FROM orders) HAVING COUNT(*) > 0",
+    "candidate": "SELECT id FROM orders WHERE amount = (SELECT MAX(amount) FROM orders) AND id = (SELECT MIN(id) FROM orders)",
     "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);",
     "data": {
       "orders": [
