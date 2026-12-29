@@ -1,0 +1,412 @@
+[
+  {
+    "id": "attribution",
+    "title": "Right total, wrong customer",
+    "why": "The join assigns both rows to A. B disappears because it has no payment.",
+    "reference": "SELECT customer, SUM(amount) AS revenue FROM orders GROUP BY customer",
+    "candidate": "SELECT customer, SUM(amount) AS revenue FROM orders o JOIN payments p ON o.id = p.order_id GROUP BY customer",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);CREATE TABLE payments (id INTEGER PRIMARY KEY, order_id INTEGER REFERENCES orders(id), paid INTEGER NOT NULL);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        },
+        {
+          "id": 2,
+          "customer": "B",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        }
+      ],
+      "payments": [
+        {
+          "id": 1,
+          "order_id": 1,
+          "paid": 300
+        },
+        {
+          "id": 2,
+          "order_id": 1,
+          "paid": 200
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "fanout",
+    "title": "Revenue counted twice",
+    "why": "A payment is a child record. Each match repeats the entire order.",
+    "reference": "SELECT SUM(amount) AS revenue FROM orders",
+    "candidate": "SELECT SUM(amount) AS revenue FROM orders o JOIN payments p ON o.id = p.order_id",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);CREATE TABLE payments (id INTEGER PRIMARY KEY, order_id INTEGER REFERENCES orders(id), paid INTEGER NOT NULL);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 100,
+          "status": "completed",
+          "placed": "2025-01-01"
+        }
+      ],
+      "payments": [
+        {
+          "id": 1,
+          "order_id": 1,
+          "paid": 50
+        },
+        {
+          "id": 2,
+          "order_id": 1,
+          "paid": 50
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "null",
+    "title": "The NULL in NOT IN",
+    "why": "An unmatched comparison against NULL evaluates to unknown. WHERE keeps only true.",
+    "reference": "SELECT id FROM orders o WHERE NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.id)",
+    "candidate": "SELECT id FROM orders WHERE id NOT IN (SELECT order_id FROM payments)",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);CREATE TABLE payments (id INTEGER PRIMARY KEY, order_id INTEGER REFERENCES orders(id), paid INTEGER NOT NULL);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        }
+      ],
+      "payments": [
+        {
+          "id": 1,
+          "order_id": null,
+          "paid": 10
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "count",
+    "title": "Counting incomplete rows",
+    "why": "COUNT(status) excludes unknown statuses.",
+    "reference": "SELECT COUNT(*) FROM orders",
+    "candidate": "SELECT COUNT(status) FROM orders",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 500,
+          "status": null,
+          "placed": "2025-01-01"
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "outer",
+    "title": "Lost unpaid orders",
+    "why": "Filtering the right side after the join removes null-extended rows.",
+    "reference": "SELECT o.id FROM orders o LEFT JOIN payments p ON o.id=p.order_id AND paid > 0",
+    "candidate": "SELECT o.id FROM orders o LEFT JOIN payments p ON o.id=p.order_id WHERE paid > 0",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);CREATE TABLE payments (id INTEGER PRIMARY KEY, order_id INTEGER REFERENCES orders(id), paid INTEGER NOT NULL);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        }
+      ],
+      "payments": []
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "distinct",
+    "title": "Two identical prices",
+    "why": "DISTINCT removes a legitimate second order.",
+    "reference": "SELECT SUM(amount) FROM orders",
+    "candidate": "SELECT SUM(DISTINCT amount) FROM orders",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        },
+        {
+          "id": 2,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "date",
+    "title": "Missing the opening day",
+    "why": "A strict lower bound excludes January 1.",
+    "reference": "SELECT SUM(amount) FROM orders WHERE placed >= DATE '2025-01-01'",
+    "candidate": "SELECT SUM(amount) FROM orders WHERE placed > DATE '2025-01-01'",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "names",
+    "title": "Names are not identifiers",
+    "why": "Two entities share one display name.",
+    "reference": "SELECT id, SUM(amount) FROM orders GROUP BY id",
+    "candidate": "SELECT MIN(id), SUM(amount) FROM orders GROUP BY customer",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        },
+        {
+          "id": 2,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "cancel",
+    "title": "Cancelled revenue",
+    "why": "A missing predicate admits cancelled orders.",
+    "reference": "SELECT SUM(amount) FROM orders WHERE status = 'completed'",
+    "candidate": "SELECT SUM(amount) FROM orders",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 500,
+          "status": "cancelled",
+          "placed": "2025-01-01"
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "empty",
+    "title": "NULL on empty input",
+    "why": "SUM has no non-null input. The contract requires zero.",
+    "reference": "SELECT COALESCE(SUM(amount),0) FROM orders",
+    "candidate": "SELECT SUM(amount) FROM orders",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);",
+    "data": {
+      "orders": []
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "refund",
+    "title": "Refund sign lost",
+    "why": "ABS converts a reversal into revenue.",
+    "reference": "SELECT SUM(amount) FROM orders",
+    "candidate": "SELECT SUM(ABS(amount)) FROM orders",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": -50,
+          "status": "completed",
+          "placed": "2025-01-01"
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "logic",
+    "title": "AND before OR",
+    "why": "The completed branch bypasses the amount filter.",
+    "reference": "SELECT id FROM orders WHERE (status='completed' OR status='pending') AND amount>100",
+    "candidate": "SELECT id FROM orders WHERE status='completed' OR status='pending' AND amount>100",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 50,
+          "status": "completed",
+          "placed": "2025-01-01"
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "bridge",
+    "title": "Overlapping memberships",
+    "why": "Two tags point to the same order. Count entities once.",
+    "reference": "SELECT COUNT(DISTINCT order_id) FROM tags",
+    "candidate": "SELECT COUNT(*) FROM tags",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);CREATE TABLE labels(id INT PRIMARY KEY); CREATE TABLE tags(order_id INT REFERENCES orders(id), label_id INT REFERENCES labels(id), PRIMARY KEY(order_id,label_id));",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        }
+      ],
+      "labels": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        }
+      ],
+      "tags": [
+        {
+          "order_id": 1,
+          "label_id": 1
+        },
+        {
+          "order_id": 1,
+          "label_id": 2
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4
+  },
+  {
+    "id": "sort",
+    "title": "Newest first",
+    "why": "The ordering contract reverses the identifier sequence.",
+    "reference": "SELECT id FROM orders ORDER BY id DESC",
+    "candidate": "SELECT id FROM orders ORDER BY id",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        },
+        {
+          "id": 2,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4,
+    "ordered": true
+  },
+  {
+    "id": "ai",
+    "title": "Generated SQL misses ties",
+    "why": "A single order masks the error. The candidate returns just one tied order.",
+    "reference": "SELECT id FROM orders WHERE amount = (SELECT MAX(amount) FROM orders)",
+    "candidate": "SELECT MIN(id) FROM orders WHERE amount = (SELECT MAX(amount) FROM orders) HAVING COUNT(*) > 0",
+    "ddl": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer VARCHAR NOT NULL, amount INTEGER NOT NULL, status VARCHAR, placed DATE);",
+    "data": {
+      "orders": [
+        {
+          "id": 1,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        },
+        {
+          "id": 2,
+          "customer": "A",
+          "amount": 500,
+          "status": "completed",
+          "placed": "2025-01-01"
+        }
+      ]
+    },
+    "seed": 42,
+    "budget": 16,
+    "rows": 4,
+    "mode": "AI evaluation",
+    "question": "Which orders share the highest value?"
+  }
+]
