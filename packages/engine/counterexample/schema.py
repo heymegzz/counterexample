@@ -57,3 +57,23 @@ def schema(sql: str) -> dict:
             raise ValueError("Empty schema or unknown key column")
         tables[name]=dict(columns=columns,keys=keys,refs=refs)
     return order(tables)
+
+
+def order(tables: dict) -> dict:
+    result={}
+    while len(result)<len(tables):
+        for name,t in tables.items():
+            if name in result:
+                continue
+            for local,parent,remote in t["refs"]:
+                if parent not in tables or remote not in tables[parent]["keys"] or len(local)!=len(remote):
+                    raise ValueError(f"Missing parent or key for {name} → {parent}")
+                for a,b in zip(local,remote):
+                    if a not in t["columns"] or t["columns"][a]["type"]!=tables[parent]["columns"][b]["type"]:
+                        raise ValueError(f"Incompatible foreign key {name}.{a}")
+            if all(parent in result for _,parent,_ in t["refs"]):
+                result[name]=t
+                break
+        else:
+            raise ValueError("Cyclic foreign keys are unsupported")
+    return result
