@@ -19,7 +19,7 @@ export function inspect(sql:string){
  if(!node||typeof node!=='object')return
  if(++size>400)throw Error('Query exceeds AST limit')
  const x=node as Record<string,any>
- if(x.type && !['with','select','table','ref','binary','unary','integer','numeric','string','boolean','null','call','case','cast','list','statement','constant','ternary'].includes(x.type))throw Error('Unsupported SQL node: '+x.type)
+ if(x.type && !['INNER JOIN','LEFT JOIN','RIGHT JOIN','FULL JOIN','with','select','table','ref','binary','unary','integer','numeric','string','boolean','null','call','case','cast','list','statement','constant','ternary'].includes(x.type))throw Error('Unsupported SQL node: '+x.type)
  if(x.limit||x.for||x.over||x.into||x.schema||x.type==='table'&&x.name.schema)throw Error('Unsupported window, lock, namespace or ambiguous limit')
  if(x.type==='call'&&(!functions.has(x.function.name.toLowerCase())||x.function.schema))throw Error('Unsupported function: '+x.function.name)
  if(x.type==='cast'&&!/^(date|timestamp|int|integer|bigint|decimal|numeric|varchar|boolean)$/i.test(x.to.name))throw Error('Unsupported cast')
