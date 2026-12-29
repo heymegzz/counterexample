@@ -36,3 +36,22 @@ def test_replay():
     assert result["initial"]>result["final"]==2
     assert result["data"]==search(*args)["data"]
     assert search(*args[:2],args[1],budget=3)["category"]=="match"
+@given(fixtures(schema(cases[1]["ddl"]),["100","2024-02-29"]))
+@settings(max_examples=30,deadline=None)
+def test_fk(data):
+    assert all(p["order_id"] in [None,*[r["id"] for r in data["orders"]]] for p in data["payments"])
+
+@pytest.mark.parametrize("sql",["DROP TABLE a","SELECT 1; SELECT 2","SELECT random()","SELECT 1 LIMIT 1","SELECT * FROM read_csv('x')","SELECT * FROM main.t","SELECT * INTO z FROM a"])
+def test_unsupported(sql):
+    with pytest.raises(ValueError):
+        analyze(sql)
+
+def test_edges():
+    assert values("DECIMAL(8,2)",["1000"],1)[:3]==["1000","999.99","1000.01"]
+    assert values("DATE",["2024-03-01"],1)[1]=="2024-02-29"
+    assert generate(schema("create table x(a boolean)"),[],5,2)==generate(schema("create table x(a boolean)"),[],5,2)
+
+@pytest.mark.parametrize("ddl",["","create table x(a blob)","create table x(a int,a int)","create table t(id int primary key,x int references t(id))","create table x(id int references z(id))","drop table t"])
+def test_invalid(ddl):
+    with pytest.raises(ValueError):
+        schema(ddl)
