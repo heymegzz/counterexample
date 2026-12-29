@@ -199,11 +199,11 @@ export function Intro() {
     </>
   )
 }
-export function Library({ subset = examples.map((_, i) => i) }: { subset?: number[] }) {
+export function Library({ subset = examples.map((_, i) => i), catalog=examples }: { subset?: number[], catalog?:typeof examples }) {
   return (
     <div className="library">
       {subset.map((i) => {
-        const c = examples[i]
+        const c = catalog[i]
         return (
           <Link key={c.id} to={'/playground?case=' + c.id}>
             <strong>{c.title}</strong>
