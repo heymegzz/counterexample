@@ -10,7 +10,7 @@ def verify(c):
     _,_,status,n=domains[c["domain"]]
     data={table:[]}
     if c["family"]!="empty":
-        for i,value in enumerate([n,n,-5,None,n+1]):
+        for i,value in enumerate([n,n,-2*n,None,n+1]):
             data[table].append(dict(id=i+1,owner=None if i==3 else 1,status=None if i==3 else status if i!=4 else "other",event_day="2024-01-01",**{col:value}))
     result=compare(c["ddl"],data,c["reference"],c["candidate"])
     assert (result["category"]=="match")==c["control"],c["id"]
