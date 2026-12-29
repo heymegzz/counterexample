@@ -36,3 +36,21 @@ def evaluate(name,rank,subset):
                 break
     return dict(name=name,runs=len(subset),found=len(depths),mean=mean(depths) if depths else None,
                 medianMs=median(costs) if costs else None,inferenceMs=inference/len(subset))
+train=[t for r in records if r["family"] in ("threshold","distinct","predicate","empty","control") for t in r["trials"]]
+summary["experiments"]={}
+models={"logistic":LogisticRegression(max_iter=500),"forest":RandomForestClassifier(n_estimators=40,random_state=42,n_jobs=1),"boost":GradientBoostingClassifier(random_state=42)}
+for split,families in {"validation":["null","logic"],"test":["sign","group"]}.items():
+    subset=[r for r in faults if r["family"] in families]
+    rng=random.Random(42)
+    scores=[evaluate("random",lambda ts:rng.sample(ts,len(ts)),subset),
+            evaluate("heuristic",lambda ts:sorted(ts,key=lambda t:-sum(t["features"][:3])),subset)]
+    for name,model in models.items():
+        start=perf_counter()
+        model.fit([t["features"] for t in train],[t["detected"] for t in train])
+        train_ms=(perf_counter()-start)*1000
+        def rank(ts):
+            probabilities=model.predict_proba([t["features"] for t in ts])[:,1]
+            return [ts[i] for i in sorted(range(len(ts)),key=lambda i:-probabilities[i])]
+        scores.append(dict(**evaluate(name,rank,subset),trainMs=train_ms))
+    summary["experiments"][split]=scores
+Path("benchmarks/results.json").write_text(json.dumps(summary,indent=2)+"\n")
