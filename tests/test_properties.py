@@ -73,7 +73,7 @@ def test_valid_schema(ddl):
  'create table "a b"(a int)',"CREATE TABLE t(a int);CREATE TABLE t(b int)",
  "CREATE TABLE t(a int,primary key(b))","CREATE TABLE t(x int,unique(k))",
  "CREATE TABLE t(id int primary key);CREATE TABLE b(x varchar references t(id))",
- "CREATE TABLE t(id int primary key);CREATE TABLE b(x int references t(id))",
+ "CREATE TABLE t(id int primary key);CREATE TABLE b(x int references t(unknown))",
  "CREATE TABLE t(x int default random())","create table t(x int check(x IN (1,2)))"
 ])
 def test_key_errors(ddl):
