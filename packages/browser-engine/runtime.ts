@@ -1,11 +1,11 @@
 import * as duck from 'duck-block'
-import wasm from '@duckdb/duckdb-wasm/dist/duckdb-mvp.wasm?url'
+import wasm from '@duckdb/duckdb-wasm/dist/duckdb-eh.wasm?url'
 import type {Table} from './schema'
 import {inserts} from './schema'
 import type {Data,Result} from './types'
 
 export async function open(model:Table[]){
- const db=await duck.createDuckDB({mvp:{mainModule:wasm,mainWorker:''}},new duck.VoidLogger(),duck.BROWSER_RUNTIME)
+ const db=await duck.createDuckDB({mvp:{mainModule:wasm,mainWorker:''},eh:{mainModule:wasm,mainWorker:''}},new duck.VoidLogger(),duck.BROWSER_RUNTIME)
  await db.instantiate(()=>{})
  db.open({allowUnsignedExtensions:false,query:{castBigIntToDouble:false,castDecimalToDouble:false}})
  const conn=db.connect()
