@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: counterexample-catalog
+    runtime: python
+    plan: free
+    buildCommand: pip install -r apps/api/requirements.txt
+    startCommand: alembic upgrade head && python -m apps.api.seed && uvicorn apps.api.main:api --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.5
+      - key: DATABASE_URL
+        sync: false
+      - key: WEB_ORIGINS
+        sync: false
