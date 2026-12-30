@@ -9,6 +9,7 @@ test('moving a payment removes the joined discrepancy and preserves sourced valu
   await expect(page.locator('.totals strong')).toHaveText(['₹1,000', '₹1,000'])
   await page.locator('.pitch button').click()
   await expect(page.locator('.reveal')).toContainText('Missing')
+  expect((await page.locator('.tracebutton > svg').boundingBox())!.width).toBeGreaterThan(200)
   await page.locator('.tracebutton').click()
   await expect(page.locator('.reveal')).toContainText('Retained')
   await expect(page.locator('.totals strong')).toHaveText(['₹1,000', '₹1,000'])
