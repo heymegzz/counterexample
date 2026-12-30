@@ -1,3 +1,4 @@
+import { exactJSON } from './exact.ts'
 import { modes, type Config, type Data } from './types'
 import { inserts, tables } from './schema'
 
@@ -8,9 +9,10 @@ const nums = ['seed', 'budget', 'rows', 'column'] as const
 // Copy only input fields. A saved report, AST or explanation is never trusted on import.
 export function fixture(body: string, base: Config): Config {
   if (body.length > 75000) throw Error('Fixture exceeds 75 KB')
-  const raw = JSON.parse(body)
+  const raw = exactJSON(body)
   if (
     !raw ||
+    (raw.version != null && ![1, 2].includes(raw.version)) ||
     !['ddl', 'reference', 'candidate'].every((k) => typeof raw[k] === 'string') ||
     !raw.data ||
     typeof raw.data !== 'object' ||

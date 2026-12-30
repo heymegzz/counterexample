@@ -1,3 +1,4 @@
+import { Decimal } from './exact.ts'
 import { tables, inserts } from './schema'
 import { inspect } from './ast'
 import type { Config, Step } from './types'
@@ -11,7 +12,8 @@ export function artifact(c: Config, s: Step, kind: string, modelName = 'candidat
     : inspect(c.candidate).sql
   const fixture = {
     ...c,
-    version: 1,
+    version: 2,
+    numericEncoding: 'exact-strings',
     engine: '0.1.0',
     data: s.data,
     expectedOutput: s.left,
@@ -51,7 +53,7 @@ export function artifact(c: Config, s: Step, kind: string, modelName = 'candidat
     new Set(s.left.columns).size !== s.left.columns.length ||
     s.left.columns.some((k) => !/^[a-z_]\w*$/i.test(k)) ||
     c.ordered ||
-    Number(c.tolerance)
+    !new Decimal(c.tolerance || 0).isZero()
   )
     throw Error('dbt requires simple unique projection aliases, bag comparison and exact equality')
   return stringify({

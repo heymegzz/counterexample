@@ -1,6 +1,6 @@
 import type { Table } from './schema'
 import type { Data, Cell, Row, Config } from './types'
-import { Decimal } from 'decimal.js'
+import { Decimal } from './exact.ts'
 
 function domain(kind: string, hints: string[], scale: number, i: number): Cell[] {
   if (kind === 'BOOLEAN') return [true, false]

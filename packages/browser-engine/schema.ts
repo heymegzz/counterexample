@@ -99,8 +99,8 @@ export function tables(ddl: string) {
 export function literal(v: Cell) {
   if (v === null) return 'NULL'
   if (typeof v === 'string' && v.length <= 256) return "'" + v.replaceAll("'", "''") + "'"
-  if (typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) return String(v)
-  throw Error('Expected short scalar fixture values')
+  if (typeof v === 'boolean' || (typeof v === 'number' && Number.isSafeInteger(v))) return String(v)
+  throw Error('Use strings for exact decimals and large integers')
 }
 export function inserts(model: Table[], data: Data) {
   if (Object.keys(data).length !== model.length) throw Error('Unexpected fixture tables')

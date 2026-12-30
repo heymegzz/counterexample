@@ -1,4 +1,4 @@
-import { Decimal } from 'decimal.js'
+import { Decimal } from './exact.ts'
 import { tables } from './schema'
 import { inspect } from './ast'
 import { sample } from './sample'
