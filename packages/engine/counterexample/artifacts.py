@@ -58,7 +58,8 @@ def test_candidate():
     assert replay(json.loads({body!r}))["category"] == "match"
 """
     statements = []
-    for table, info in schema(case["ddl"]).items():
+    model = schema(case["ddl"])
+    for table, info in model.items():
         for row in case["data"][table]:
             values = ", ".join(sql_literal(row[k]) for k in info["columns"])
             statements.append(f'INSERT INTO "{table}" VALUES ({values});')
@@ -74,7 +75,7 @@ def test_candidate():
         [
             header,
             "BEGIN TRANSACTION;",
-            case["ddl"].strip().rstrip(";") + ";",
+            *(t["statement"] + ";" for t in model.values()),
             *statements,
             case["reference"].strip().rstrip(";") + ";",
             case["candidate"].strip().rstrip(";") + ";",

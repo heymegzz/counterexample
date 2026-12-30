@@ -23,6 +23,19 @@ def schema(sql: str) -> dict:
             or stmt.kind != "TABLE"
             or not isinstance(stmt.this, e.Schema)
             or stmt.expression
+            or stmt.this.this.db
+            or stmt.this.this.catalog
+            or any(
+                stmt.args.get(k)
+                for k in (
+                    "properties",
+                    "replace",
+                    "exists",
+                    "clone",
+                    "indexes",
+                    "concurrently",
+                )
+            )
         ):
             raise ValueError("Expected CREATE TABLE with explicit columns")
         name = identifier(stmt.this.this.name)
@@ -78,12 +91,19 @@ def schema(sql: str) -> dict:
                     and isinstance(c.this.this, e.Column)
                     and re.fullmatch(VALUE, c.this.expression.sql(), re.I)
                 ):
+                    if identifier(c.this.this.name) not in columns:
+                        raise ValueError("Unknown column in CHECK")
                     columns[identifier(c.this.this.name)]["checks"].append(c.this.sql())
                 else:
                     raise ValueError(f"Unsupported constraint {c}")
         if not columns or any(k not in columns for key in keys for k in key):
             raise ValueError("Empty schema or unknown key column")
-        tables[name] = dict(columns=columns, keys=keys, refs=refs)
+        tables[name] = dict(
+            columns=columns,
+            keys=keys,
+            refs=refs,
+            statement=stmt.sql(dialect="duckdb", comments=False),
+        )
     return order(tables)
 
 

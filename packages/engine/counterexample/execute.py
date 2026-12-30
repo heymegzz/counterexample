@@ -34,7 +34,8 @@ def execute(ddl: str, data: dict, queries: list[str], timeout: float = 2) -> lis
         timer = Timer(timeout, db.interrupt)
         timer.start()
         try:
-            db.execute(ddl)
+            for spec in model.values():
+                db.execute(spec["statement"])
             for table, t in model.items():
                 names = list(t["columns"])
                 for row in data[table]:
