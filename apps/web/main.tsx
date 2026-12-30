@@ -13,6 +13,7 @@ import '@fontsource/instrument-serif/latin-400-italic.css'
 import './style.css'
 import './studio.css'
 import './desk.css'
+import './library.css'
 
 const Scenarios = lazy(() => import('./Scenarios'))
 const Bench = lazy(() => import('./Bench'))

@@ -1,0 +1,384 @@
+.collection .sectiontitle,
+.lookfor,
+.families,
+.indexlist button,
+.measure,
+.histogram,
+.curve label,
+.casefile summary,
+.casefile .toolbar,
+.casefile .button,
+.perfamily .toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.collection .sectiontitle,
+.casefile .toolbar,
+.perfamily .toolbar,
+.curve .toolbar {
+  justify-content: space-between;
+}
+.collection .sectiontitle h2 {
+  margin: 10px 0;
+}
+.lookfor {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding-inline: 11px;
+  border-radius: 7px;
+  width: 330px;
+}
+.lookfor input[type='search'] {
+  margin: 0;
+  background: none;
+  border: none;
+  padding: 11px;
+  font-size: 15px;
+}
+.families {
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+.families button span,
+.families small {
+  font-size: 11px;
+  color: inherit;
+  opacity: 0.8;
+}
+.families button {
+  font-size: 14px;
+}
+.catalog,
+.explorer {
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.indexlist {
+  border-top: 1px solid var(--line);
+}
+.indexlist button {
+  width: 100%;
+  border: none;
+  background: none;
+  color: var(--fg);
+  padding: 18px 12px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  justify-content: start;
+  gap: 13px;
+  text-align: left;
+}
+.indexlist button svg:first-child {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.indexlist button svg:last-child {
+  margin-left: auto;
+  opacity: 0;
+}
+.indexlist button:hover {
+  background: var(--paper);
+}
+.indexlist button:hover svg,
+.indexlist button[aria-pressed='true'] svg {
+  opacity: 1;
+  color: #ff7046;
+}
+.indexlist button[aria-pressed='true'] {
+  color: #fff;
+  background: #13191b;
+  border-color: #222b2f;
+  box-shadow: inset 3px 0 #fb6332;
+}
+.casefile {
+  position: sticky;
+  top: 16px;
+  border: 1px solid var(--line);
+  padding: clamp(17px, 2.55vw, 40px);
+  background: var(--paper);
+  border-radius: 10px;
+  max-height: 95vh;
+  overflow: auto;
+}
+.casefile h3 {
+  font-size: clamp(24px, 2.6vw, 36px);
+  margin: 27px 0 13px;
+}
+.casefile details {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 20px 0 0;
+  margin-top: 25px;
+}
+.casefile summary {
+  display: list-item;
+  cursor: pointer;
+}
+.query-strip {
+  background: var(--night);
+  border-radius: 8px;
+  padding: 16px 22px;
+  color: #fff;
+}
+.query-strip pre {
+  background: none;
+  padding: 6px 0;
+  margin: 0;
+  line-height: 1.8;
+}
+.query-strip b {
+  display: block;
+  color: #adeacf;
+  letter-spacing: 0.1em;
+  font: 11px/2 var(--mono);
+  text-transform: uppercase;
+}
+.query-strip b:last-of-type {
+  margin-top: 12px;
+  color: #ff9469;
+  border-top: 1px dashed var(--border);
+  padding-top: 14px;
+}
+.explorer {
+  grid-template-columns: 1.42fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+  margin: 33px 0;
+}
+.explorer section {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: clamp(14px, 2.6vw, 32px);
+}
+.explorer .curve {
+  background: var(--night);
+  color: var(--cream);
+  --paper: var(--surface);
+  --line: var(--border);
+  --muted: #acb7bc;
+}
+.curve .actions {
+  gap: 4px;
+}
+.curve button {
+  padding: 5px 9px;
+  font-size: 13px;
+}
+.curve .actions button[aria-pressed='true'] {
+  background: var(--leaf);
+  color: var(--night);
+}
+.measure {
+  gap: 21px;
+  margin: 25px 0;
+}
+.measure strong {
+  font-size: clamp(45px, 5vw, 76px);
+  letter-spacing: -0.07em;
+  font-weight: 530;
+  line-height: 1;
+}
+.measure span {
+  font-size: 14px;
+  color: #c6cece;
+}
+.histogram {
+  gap: 6px;
+  height: 176px;
+  margin-bottom: 50px;
+  align-items: end;
+  border-bottom: 1px solid #495053;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent 43px,
+    #303638 43px,
+    #303638 44px
+  );
+}
+.histogram button {
+  flex: 1;
+  height: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+.histogram i,
+.barline i {
+  display: block;
+  background: #374447;
+  width: 100%;
+  transition:
+    height 0.35s,
+    width 0.35s;
+}
+.histogram i[data-in='true'] {
+  background: #94dbbf;
+}
+.histogram button[aria-pressed='true'] i,
+.histogram button:hover i {
+  background: var(--signal);
+}
+.histogram small {
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+}
+.curve label {
+  display: block;
+  font-size: 14px;
+}
+.curve input[type='range'] {
+  padding-inline: 0;
+  accent-color: var(--signal);
+}
+.perfamily {
+  background: var(--paper);
+}
+.perfamily > div {
+  margin-top: 16px;
+}
+.perfamily span {
+  font-size: 14px;
+  text-transform: capitalize;
+}
+.barline {
+  margin-top: 4px;
+  height: 7px;
+  background: var(--hint);
+}
+.barline i {
+  height: 100%;
+  background: var(--fg);
+}
+.perfamily > div:hover .barline i {
+  background: var(--accent);
+}
+main.wrap:not(:has(.stage)) h2:first-of-type {
+  letter-spacing: -0.055em;
+  margin-top: 10px;
+}
+main.wrap:not(:has(.stage)) h3 {
+  margin-top: 30px;
+}
+main.wrap > .kicker,
+main article h3:before {
+  color: var(--accent);
+}
+main article h3 {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+main article p {
+  max-width: 64ch;
+  line-height: 1.7;
+}
+main article pre {
+  background: var(--night);
+  color: var(--leaf);
+  border-radius: 5px;
+}
+main .log:hover {
+  background: var(--paper);
+}
+main .log:hover strong {
+  color: var(--accent);
+}
+main .log {
+  gap: 16px;
+  padding-inline: 14px;
+}
+main .log strong {
+  margin-right: auto;
+}
+@media (max-width: 920px) {
+  .catalog,
+  .explorer {
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  .indexlist {
+    display: flex;
+    overflow: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .indexlist button {
+    width: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
+    scroll-snap-align: center;
+    padding: 13px;
+  }
+  .indexlist button svg:last-child {
+    display: none;
+  }
+  .casefile {
+    position: static;
+    max-height: none;
+  }
+  .explorer .curve {
+    padding: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .collection .sectiontitle {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .families {
+    gap: 5px;
+    margin: 16px 0;
+  }
+  .families button {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  .lookfor {
+    width: 100%;
+  }
+  .casefile .button {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .casefile .toolbar {
+    gap: 6px;
+  }
+  .query-strip pre {
+    font-size: 12px;
+  }
+  .explorer .curve {
+    padding: 16px;
+  }
+  .measure {
+    gap: 16px;
+  }
+  .measure span {
+    font-size: 12px;
+  }
+  .histogram {
+    height: 146px;
+    gap: 4px;
+  }
+  .curve .actions {
+    gap: 6px;
+  }
+  .curve .actions button {
+    font-size: 12px;
+  }
+  .explorer > section {
+    padding: 15px;
+  }
+}
