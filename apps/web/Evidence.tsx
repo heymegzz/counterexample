@@ -3,6 +3,24 @@ import { Download, Copy } from 'lucide-react'
 import type { Config, Report, Step } from '../../packages/browser-engine/types'
 import { Dataset, Output } from './table'
 
+function verifyStep(r: Report, s: Step, c: Config) {
+  const actual = r.steps[0]
+  const equal = (a: Step['left'], b: Step['left']) => {
+    const rows = (v: Step['left']) =>
+      c.ordered ? v.rows : v.rows.map((r) => JSON.stringify(r)).sort()
+    return (
+      JSON.stringify([a.columns, a.types, rows(a)]) ===
+      JSON.stringify([b.columns, b.types, rows(b)])
+    )
+  }
+  if (
+    actual?.signature !== s.signature ||
+    !equal(actual.left, s.left) ||
+    !equal(actual.right, s.right)
+  )
+    throw Error('Replay changed the failure')
+}
+
 export function Export({ c, s }: { c: Config; s: Step }) {
   const [kind, choose] = useState('JSON'),
     [message, note] = useState(''),
@@ -11,10 +29,11 @@ export function Export({ c, s }: { c: Config; s: Step }) {
     try {
       const { artifact } = await import('../../packages/browser-engine/export')
       const body = artifact(c, s, kind, model)
-      if (kind === 'JSON') {
+      {
         const { start } = await import('../../packages/browser-engine/client')
-        const r = await start(JSON.parse(body), true).promise
-        if (r.steps[0]?.signature !== s.signature) throw Error('Replay changed the failure')
+        const r = await start(JSON.parse(kind === 'JSON' ? body : artifact(c, s, 'JSON')), true)
+          .promise
+        verifyStep(r, s, c)
       }
       if (copy) await navigator.clipboard.writeText(body)
       else {
@@ -26,7 +45,7 @@ export function Export({ c, s }: { c: Config; s: Step }) {
         a.click()
         setTimeout(() => URL.revokeObjectURL(a.href), 1000)
       }
-      note((kind === 'JSON' ? 'Replay verified · ' : '') + (copy ? 'Copied' : 'Downloaded'))
+      note('Fixture replay verified · ' + (copy ? 'Copied' : 'Downloaded'))
     } catch (e) {
       note(String(e))
     }
@@ -163,10 +182,7 @@ export function Evidence({ r, c }: { r: Report; c: Config }) {
                   try {
                     const { start } = await import('../../packages/browser-engine/client')
                     const r = await start({ ...c, data: s.data }, true).promise
-                    if (r.steps[0]?.signature !== s.signature)
-                      throw Error(
-                        'The result changed. Check ordering and deterministic expressions.',
-                      )
+                    verifyStep(r, s, c)
                     note('Verified step ' + index + ' · ' + s.signature + ' · ' + r.ms + ' ms')
                   } catch (e) {
                     note(String(e))
@@ -188,7 +204,7 @@ export function Evidence({ r, c }: { r: Report; c: Config }) {
           {tab === 'Export' && (
             <>
               <p>
-                Step {index} · {size(s)} rows. JSON exports run again before download.
+                Step {index} · {size(s)} rows. Every fixture runs again before download.
               </p>
               <Export c={c} s={s} />
             </>

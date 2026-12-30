@@ -10,13 +10,14 @@ export function artifact(c: Config, s: Step, kind: string, modelName = 'candidat
     ? reference
     : inspect(c.candidate).sql
   const fixture = {
+    ...c,
     version: 1,
     engine: '0.1.0',
-    ...c,
     data: s.data,
     expectedOutput: s.left,
     observed: s.right,
     signature: s.signature,
+    ...(s.transformed ? { transformed: s.transformed } : {}),
   }
   const json = JSON.stringify(fixture, null, 2)
   if (kind === 'JSON') return json
@@ -31,15 +32,7 @@ export function artifact(c: Config, s: Step, kind: string, modelName = 'candidat
   if (kind === 'SQL')
     return (
       '-- ' +
-      JSON.stringify({
-        seed: c.seed,
-        ordered: c.ordered,
-        epsilon: c.tolerance,
-        expected: s.left,
-        engine: fixture.engine,
-        mode: c.mode,
-        rule: c.rule,
-      }).replace(/[\r\n]/g, ' ') +
+      JSON.stringify(fixture).replace(/[\r\n]/g, ' ') +
       '\n' +
       (s.transformed
         ? sql(s.data, [reference]) + '\n' + sql(s.transformed, [reference])
