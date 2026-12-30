@@ -1,3 +1,5 @@
+import { tags } from '@lezer/highlight'
+import { HighlightStyle, syntaxHighlighting } from '@codemirror/language'
 import { useEffect, useRef, useState } from 'react'
 import { EditorView, basicSetup } from 'codemirror'
 import { sql, PostgreSQL } from '@codemirror/lang-sql'
@@ -6,6 +8,17 @@ import { format } from 'sql-formatter'
 import { Search, Copy, AlignLeft, Undo2, Redo2 } from 'lucide-react'
 import { undo, redo } from '@codemirror/commands'
 import { openSearchPanel } from '@codemirror/search'
+const sqlColors = HighlightStyle.define([
+  { tag: tags.keyword, color: '#ff8f61' },
+  { tag: [tags.name, tags.variableName], color: '#e9eff0' },
+  { tag: [tags.number, tags.bool, tags.literal], color: '#ffe7ae' },
+  { tag: tags.string, color: '#85e5bb' },
+  { tag: tags.operator, color: '#fdb992' },
+  { tag: tags.comment, color: '#95abb3', fontStyle: 'italic' },
+  { tag: tags.typeName, color: '#9ed8fd' },
+  { tag: tags.standard(tags.name), color: '#95e2d4' },
+  { tag: tags.punctuation, color: '#bcc7d0' },
+])
 export default function Editor({
   value,
   onChange,
@@ -26,6 +39,7 @@ export default function Editor({
       doc: value,
       extensions: [
         basicSetup,
+        syntaxHighlighting(sqlColors),
         sql({ dialect: PostgreSQL }),
         EditorView.lineWrapping,
         EditorState.allowMultipleSelections.of(true),

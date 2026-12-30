@@ -12,6 +12,7 @@ import '@fontsource/ibm-plex-mono/400.css'
 import '@fontsource/instrument-serif/latin-400-italic.css'
 import './style.css'
 import './studio.css'
+import './desk.css'
 
 const Bench = lazy(() => import('./Bench'))
 const Playground = lazy(() => import('./Playground'))
