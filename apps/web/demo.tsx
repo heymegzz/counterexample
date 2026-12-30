@@ -72,6 +72,79 @@ function Copy({ text }: { text: string }) {
   )
 }
 
+function FreshCase() {
+  const { run, result, busy, error, cancel } = useRun()
+  const c = examples[0]
+  const [seed, setSeed] = useState(42)
+  const witness = result?.steps.at(-1)
+  return (
+    <div className="fresh">
+      <div className="actions">
+        <button
+          onClick={() => {
+            if (busy) return cancel()
+            const next = result ? seed + 1 : seed
+            setSeed(next)
+            void run(
+              { ...configure(c), budget: 12, rows: 4, data: undefined, seed: next },
+              false,
+              true,
+            )
+          }}
+        >
+          {busy ? 'Cancel' : result ? 'Try the next seed' : 'Generate a different failure'}
+          <ArrowRight />
+        </button>
+        {busy && <small role="status">Running the join against fresh fixtures…</small>}
+        {error && <small role="alert">{error}</small>}
+      </div>
+      {result && (
+        <div aria-live="polite" className="generated">
+          <strong>
+            {result.outcome} · seed {seed}
+          </strong>
+          <small>
+            {result.tested} valid fixtures · {result.iterations} reduction probes
+          </small>
+          {witness && (
+            <>
+              <div className="split">
+                <div>
+                  <h4>Orders</h4>
+                  <Grid
+                    columns={['Order', 'Customer', 'Amount']}
+                    rows={witness.data.orders.map((r) => [r.id, r.customer, r.amount])}
+                  />
+                </div>
+                <div>
+                  <h4>Payments</h4>
+                  <Grid
+                    columns={['Payment', 'Order', 'Paid']}
+                    rows={witness.data.payments.map((r) => [r.id, r.order_id, r.paid])}
+                  />
+                </div>
+              </div>
+              <div className="split">
+                <div>
+                  <h4>Reference</h4>
+                  <Grid {...witness.left} />
+                </div>
+                <div>
+                  <h4>Candidate</h4>
+                  <Grid {...witness.right} />
+                </div>
+              </div>
+            </>
+          )}
+          <Link to="/history">
+            Reopen the saved configuration <ArrowRight />
+          </Link>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function Intro() {
   const [show, reveal] = useState(false)
   const [mode, select] = useState('SQL')
@@ -321,6 +394,7 @@ export function Intro() {
             </div>
           ))}
         </div>
+        <FreshCase />
       </section>
       <section className="band">
         <div className="sectiontitle">

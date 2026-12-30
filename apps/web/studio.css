@@ -59,7 +59,8 @@ header {
 nav a:hover {
   color: var(--accent);
 }
-.links > a:not(:first-child), .links > button.icon:not(.menu) {
+.links > a:not(:first-child),
+.links > button.icon:not(.menu) {
   display: grid;
   place-items: center;
   width: 29px;
@@ -984,7 +985,7 @@ body {
   }
 }
 @media (max-width: 360px) {
-  .links > a[aria-label=History] {
+  .links > a[aria-label='History'] {
     display: none;
   }
   .brand {
@@ -1117,7 +1118,7 @@ body {
 }
 @media (max-width: 640px) {
   .links a:first-child,
-  .links > a[aria-label=Settings] {
+  .links > a[aria-label='Settings'] {
     display: none;
   }
   .nav .links {
@@ -1127,7 +1128,8 @@ body {
   .links button.hotkey {
     padding: 4px;
   }
-  .links > a:not(:first-child), .links > button.icon:not(.menu) {
+  .links > a:not(:first-child),
+  .links > button.icon:not(.menu) {
     width: 28px;
   }
   .nav .brand {
@@ -1136,11 +1138,50 @@ body {
   }
 }
 @media (max-width: 360px) {
-  .nav .links > a[aria-label=History] {
+  .nav .links > a[aria-label='History'] {
     display: none;
   }
   .brand img {
     width: 25px;
     height: 25px;
+  }
+}
+.fresh {
+  grid-column: 1/-1;
+  border-top: 1px dashed var(--line);
+  padding-top: 20px;
+}
+.fresh .actions {
+  gap: 12px;
+}
+.generated {
+  margin-top: 16px;
+  padding: 20px;
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  animation: appear 0.3s ease;
+}
+.generated strong {
+  font-size: 18px;
+}
+.generated small {
+  display: block;
+  margin: 6px 0 14px;
+}
+.generated .split {
+  gap: 15px;
+}
+.generated h4 {
+  margin: 18px 0 10px;
+}
+.generated a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+@media (max-width: 680px) {
+  .generated .split {
+    grid-template-columns: 1fr;
   }
 }
