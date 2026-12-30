@@ -15,6 +15,7 @@ export type Config = {
   mode?: string
   question?: string
   data?: Data
+  simplify?: boolean
   ordered?: boolean
   tolerance?: string
   rule?: string

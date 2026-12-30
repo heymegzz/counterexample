@@ -19,6 +19,8 @@ async function search(c: Config, replay: boolean) {
     c.budget > 100
   )
     throw Error('Use an integer seed, 1–24 rows and 1–100 tests')
+  if (c.mode === 'AI evaluation' && !c.question?.trim())
+    throw Error('Enter the question that the generated SQL should answer')
   const model = tables(c.ddl)
   const meta = c.mode === 'Metamorphic',
     inv = c.mode === 'Invariant'
@@ -92,7 +94,7 @@ async function search(c: Config, replay: boolean) {
         step.signature === 'incompatible' ? 'Incomparable outputs' : 'Counterexample found'
       report.reason = reason(c, step)
       if (!replay && step.signature !== 'incompatible')
-        Object.assign(report, shrink(step, evaluate))
+        Object.assign(report, shrink(step, evaluate, 60, c.simplify))
       break
     }
   }

@@ -109,6 +109,14 @@ export function Options({ c, change }: { c: Config; change: (v: Partial<Config>)
           </label>
         </>
       )}
+      <label title="After deleting rows, attempt simpler values under the same probe limit">
+        <input
+          type="checkbox"
+          checked={!!c.simplify}
+          onChange={(e) => change({ simplify: e.target.checked })}
+        />{' '}
+        Simplify values
+      </label>
       {c.data && (
         <div className="note">
           Start with supplied fixture

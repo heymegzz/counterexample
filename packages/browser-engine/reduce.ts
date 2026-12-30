@@ -1,6 +1,11 @@
 import type { Step, Data } from './types'
 
-export function shrink(initial: Step, check: (data: Data) => Step | undefined, budget = 60) {
+export function shrink(
+  initial: Step,
+  check: (data: Data) => Step | undefined,
+  budget = 60,
+  simplify = false,
+) {
   const steps = [initial]
   let parts = 2,
     iterations = 0
@@ -33,6 +38,30 @@ export function shrink(initial: Step, check: (data: Data) => Step | undefined, b
     if (!accepted) {
       if (parts >= count) break
       parts = Math.min(count, 2 * parts)
+    }
+  }
+  // Use the same evaluator as deletion. Failed assignments, including broken
+  // foreign keys, consume a probe but never replace the current witness.
+  if (simplify) {
+    for (const [name, rows] of Object.entries(steps.at(-1)!.data)) {
+      for (const [i, row] of rows.entries()) {
+        for (const [key, v] of Object.entries(row)) {
+          if (iterations >= budget) return { steps, iterations }
+          if (v === null || v === false || v === 0 || v === '' || v === '0') continue
+          const next = structuredClone(steps.at(-1)!.data)
+          next[name][i][key] =
+            typeof v === 'string'
+              ? /^-?\d+(\.\d+)?$/.test(v)
+                ? '0'
+                : ''
+              : typeof v === 'boolean'
+                ? false
+                : 0
+          iterations++
+          const out = check(next)
+          if (out?.signature === initial.signature) steps.push(out)
+        }
+      }
     }
   }
   return { steps, iterations }
