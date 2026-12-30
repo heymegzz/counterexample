@@ -43,7 +43,7 @@ export function Dataset({ data }: { data: Data }) {
       {Object.entries(data).map(([key, rows]) => (
         <section key={key}>
           <h4>
-            {key} · {rows.length} rows
+            {key} · {rows.length} {rows.length === 1 ? 'row' : 'rows'}
           </h4>
           {!!rows.length && <Grid columns={Object.keys(rows[0])} rows={rows.map(Object.values)} />}
         </section>
@@ -63,7 +63,7 @@ export function Output({
   return (
     <section>
       <h4>
-        {title} · {value.rows.length} rows
+        {title} · {value.rows.length} {value.rows.length === 1 ? 'row' : 'rows'}
       </h4>
       <Grid {...value} highlight={marked} />
       <small>{value.types.join(' · ')}</small>

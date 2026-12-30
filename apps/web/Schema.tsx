@@ -7,7 +7,6 @@ export function Schema({ c, change }: { c: Config; change: (patch: Partial<Confi
   const [name, setName] = useState('events')
   const [columns, set] = useState(['id INT PRIMARY KEY'])
   const [error, fail] = useState('')
-  const [offset, move] = useState<Record<string, number>>({})
   function accept(ddl: string) {
     try {
       tables(ddl)
@@ -17,10 +16,9 @@ export function Schema({ c, change }: { c: Config; change: (patch: Partial<Confi
       fail(String(e))
     }
   }
-  let graph,
-    diagnostic = ''
+  let diagnostic = ''
   try {
-    graph = tables(c.ddl)
+    tables(c.ddl)
   } catch (e) {
     diagnostic = String(e)
   }
@@ -71,45 +69,6 @@ export function Schema({ c, change }: { c: Config; change: (patch: Partial<Confi
         />
       </label>
       <div role="alert">{error || diagnostic}</div>
-      <h4>Relationships</h4>
-      <div className="graph">
-        {graph?.map((t) => (
-          <div
-            key={t.id}
-            style={{ marginLeft: offset[t.id] || 0 }}
-            onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture(e.pointerId)
-            }}
-            onPointerMove={(e) => {
-              if (e.currentTarget.hasPointerCapture(e.pointerId))
-                move({
-                  ...offset,
-                  [t.id]: Math.min(
-                    70,
-                    Math.max(
-                      0,
-                      e.clientX - e.currentTarget.parentElement!.getBoundingClientRect().left - 40,
-                    ),
-                  ),
-                })
-            }}
-          >
-            <strong>{t.id}</strong>
-            {t.columns.map((k) => (
-              <small key={k.id}>
-                {k.key ? '◆ ' : ''}
-                {k.id} · {k.kind}
-                {k.nullable && !k.key ? ' ?' : ''}
-              </small>
-            ))}
-            {t.refs.map((r) => (
-              <b key={r.local.join()}>
-                {r.local.join()} → {r.parent}.{r.remote.join()}
-              </b>
-            ))}
-          </div>
-        ))}
-      </div>
     </>
   )
 }

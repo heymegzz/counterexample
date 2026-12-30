@@ -1,3 +1,14 @@
+import { Inputs, MapView } from './Fixture'
+import {
+  Workflow,
+  Braces,
+  Table2,
+  Terminal,
+  Database,
+  CircleDot,
+  ChevronRight,
+  Shuffle,
+} from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Play, Square, History } from 'lucide-react'
@@ -28,6 +39,12 @@ export default function Workbench() {
   const [width, resize] = useState(302),
     [issue, fail] = useState('')
   const { run, busy, result, error, cancel, reset } = useRun()
+  const [view, display] = useState('Schema')
+  const entries = [
+    ['Schema', Braces],
+    ['Data', Table2],
+    ['Relations', Workflow],
+  ] as const
   const single = ['Invariant', 'Metamorphic'].includes(c.mode || '')
   const results = useRef<HTMLDivElement>(null)
   function change(v: Partial<Config>) {
@@ -69,7 +86,15 @@ export default function Workbench() {
   return (
     <>
       <div className="pagehead">
-        <h2>Playground</h2>
+        <div className="desk-title">
+          <span>
+            <Terminal />
+          </span>
+          <div>
+            <small>SQL workspace</small>
+            <h2>Playground</h2>
+          </div>
+        </div>
         <div className="actions">
           <select
             aria-label="Load example"
@@ -118,8 +143,20 @@ export default function Workbench() {
         </div>
       </div>
       <div className="desk" style={{ gridTemplateColumns: width + 'px 10px minmax(0,1fr)' }}>
-        <aside>
-          <Schema c={c} change={change} />
+        <aside data-view={view}>
+          <div className="side-tabs">
+            {entries.map(([v, Icon]) => (
+              <button key={v} aria-pressed={view === v} onClick={() => display(v)}>
+                <Icon />
+                {v}
+              </button>
+            ))}
+          </div>
+          <div hidden={view !== 'Schema'}>
+            <Schema c={c} change={change} />
+          </div>
+          {view === 'Data' && <Inputs c={c} change={change} />}
+          {view === 'Relations' && <MapView ddl={c.ddl} />}
         </aside>
         <div
           className="grip"
@@ -149,6 +186,12 @@ export default function Workbench() {
           }}
         />
         <div className="workspace">
+          <div className="case-intent">
+            <span>
+              <CircleDot /> {c.title}
+            </span>
+            <p>{c.why || 'Inspect the difference between the expected and actual result.'}</p>
+          </div>
           <div className="params">
             <Options c={c} change={change} />
           </div>
@@ -166,17 +209,33 @@ export default function Workbench() {
               />
             )}
           </div>
-          <div ref={results}>
+          <div ref={results} className="result-area">
             {(issue || error) && <pre role="alert">{issue || error}</pre>}
             {busy ? (
-              <p role="status">Running local DuckDB checks… Escape to stop.</p>
+              <div className="running" role="status">
+                <span className="activity" />
+                Running local DuckDB checks… Escape to stop.
+              </div>
             ) : result ? (
               <Evidence r={result} c={c} />
             ) : (
-              <p className="note">
-                ⌘ / Ctrl + Enter to run. Test results appear here. Valid fixtures must satisfy the
-                declared constraints.
-              </p>
+              <div className="ready-block">
+                <div>
+                  <Database /> <strong>Ready to test</strong> <small>DuckDB-Wasm</small>
+                </div>
+                <div>
+                  <button onClick={() => display(c.data ? 'Data' : 'Relations')}>
+                    {c.data ? 'Inspect the input rows' : 'Inspect relationships'}
+                    <ChevronRight />
+                  </button>
+                  <button
+                    onClick={() => change({ seed: (c.seed + 1) % 4294967296, data: undefined })}
+                  >
+                    <Shuffle /> Next seed
+                  </button>
+                  <kbd>⌘ / Ctrl + Enter</kbd>
+                </div>
+              </div>
             )}
           </div>
         </div>
