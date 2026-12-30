@@ -36,7 +36,7 @@ The join counts A twice and loses B. The total and the number of rows before gro
 
 ## Try it locally
 
-Use Node.js 24 and Python 3.14 for the tested toolchain. The playground can run by itself. On the first run, the browser downloads a self-hosted WebAssembly module.
+Use Node.js 24 and Python 3.12–3.14 for the tested toolchain. The playground can run by itself. On the first run, the browser downloads a self-hosted WebAssembly module.
 
 ~~~sh
 git clone https://github.com/heymegzz/counterexample.git

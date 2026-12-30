@@ -31,6 +31,7 @@ jobs:
       - run: ruff check apps/api packages/engine tests benchmarks examples
       - run: mypy packages apps/api
       - run: pytest --cov=counterexample --cov-branch --cov-fail-under=90 --cov-report=term --cov-report=xml
+      - run: python tests/runtime_contract.py && git diff --exit-code tests/e2e/exact.json
       - run: python tests/parity.py && git diff --exit-code tests/e2e/golden.json
       - run: counterexample benchmark benchmarks/witnesses.json --budget 8 --json
       - uses: actions/upload-artifact@v4
