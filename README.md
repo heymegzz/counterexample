@@ -7,7 +7,7 @@
 
 **Find a small dataset that makes two SQL queries disagree.** Counterexample generates rows, runs both queries against the same valid input, removes unnecessary records and saves the failure as a regression test.
 
-[Live demo](https://counterexample-sql.vercel.app/) · [Playground](https://counterexample-sql.vercel.app/playground) · [15 examples](https://counterexample-sql.vercel.app/examples) · [Measured results](https://counterexample-sql.vercel.app/benchmarks) · [Docs](https://counterexample-sql.vercel.app/docs) · [API](https://counterexample-catalog.onrender.com/docs)
+[Live demo](https://counterexample-sql.vercel.app/) · [Playground](https://counterexample-sql.vercel.app/playground) · [15 examples](https://counterexample-sql.vercel.app/examples) · [Measured results](https://counterexample-sql.vercel.app/benchmarks) · [Docs](https://counterexample-sql.vercel.app/docs) · [API](https://counterexample-catalog.onrender.com/docs) · [31-second walkthrough](https://github.com/heymegzz/counterexample/releases/download/v0.1.0/counterexample-demo.webm) · [Release checks](docs/QA.md)
 
 ## The ₹1,000 reconciliation that passes
 

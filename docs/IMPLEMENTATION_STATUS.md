@@ -1,8 +1,12 @@
-# Launch ledger
-Local main initialized. GitHub device authentication requested. Pending verification of hosting accounts, remote CI and production. Release gated on acceptance, including persistence.
-Next: Python engine → catalog and experiments → isolated browser execution → product → QA and publishing.
+# v0.1.0 implementation record
 
-Engine milestone: 32 passing checks including 15 regression witnesses, static type checks passed. Bench: 154 confirmed mutations and 14 controls across seven domains, 273/308 faulty runs detected; raw data committed. GitHub authorized. Browser, API and launch gates open.
+| Milestone | Evidence | Boundary |
+| --- | --- | --- |
+| Query contract and local tooling | [Algorithm notes](ALGORITHMS.md), [terminal usage](USAGE.md), [tests](../tests) | Trusted files, deterministic supported SQL, bounded search |
+| Search and reduction | [Python](../packages/engine/counterexample), [browser](../packages/browser-engine) | Failure category preserved within a finite budget |
+| Product | [Join experiment](https://counterexample-sql.vercel.app/), [playground](https://counterexample-sql.vercel.app/playground), [examples](https://counterexample-sql.vercel.app/examples) | Local drafts and history, export explicit fixtures for portability |
+| Evaluation | [Results](../benchmarks/README.md), [interactive prefixes](https://counterexample-sql.vercel.app/benchmarks) | Synthetic workload and offline ranking experiment |
+| Delivery | [API](https://counterexample-catalog.onrender.com/docs), [operations](OPERATIONS.md), [QA](QA.md), [CI](https://github.com/heymegzz/counterexample/actions) | Free catalog services can sleep. Browser execution uses its own copy of DuckDB |
+| Maintenance | [Security](SECURITY_MODEL.md), [design decisions](RESEARCH.md), [contributing](../CONTRIBUTING.md) | Keep the grammar, exports and native goldens synchronized |
 
-Browser milestone: fifteen direct witnesses reproduced in Chrome. DuckDB-EH resolves constraint errors during shrinking. Visual inspection in progress. Production bundle built.
-Catalog milestone: migrated Neon free project over verify-full TLS. Independent PostgreSQL read returned 15 examples and one measurement record. 2 API migration/route tests pass. Deployment pending.
+The [release page](https://github.com/heymegzz/counterexample/releases) and commit-specific workflow results identify published builds. Known gaps include arbitrary cyclic dependencies, vendor-specific SQL, global minimality, exhaustive equivalence, unrestricted dbt adapters and production generalization of the learned ranking experiment.
