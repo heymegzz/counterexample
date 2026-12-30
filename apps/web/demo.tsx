@@ -16,7 +16,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { examples, useRun, configure } from './state'
-import { Grid } from './table'
+import { Grid, Dataset } from './table'
 import type { Result } from '../../packages/browser-engine/types'
 import { JoinTrace } from './JoinTrace'
 import summary from '../../benchmarks/results.json'
@@ -109,20 +109,7 @@ function FreshCase() {
           {witness && (
             <>
               <div className="split">
-                <div>
-                  <h4>Orders</h4>
-                  <Grid
-                    columns={['Order', 'Customer', 'Amount']}
-                    rows={witness.data.orders.map((r) => [r.id, r.customer, r.amount])}
-                  />
-                </div>
-                <div>
-                  <h4>Payments</h4>
-                  <Grid
-                    columns={['Payment', 'Order', 'Paid']}
-                    rows={witness.data.payments.map((r) => [r.id, r.order_id, r.paid])}
-                  />
-                </div>
+                <Dataset data={witness.data} />
               </div>
               <div className="split">
                 <div>
