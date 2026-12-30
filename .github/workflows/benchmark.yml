@@ -1,0 +1,27 @@
+name: Reproduce Counterexample Bench
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  blind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: python -m pip install -r requirements.lock
+      - run: python -m pip install --no-deps -e .
+      - run: python benchmarks/witness.py
+      - run: git diff --exit-code benchmarks/witnesses.json
+      - run: python benchmarks/run.py
+      - run: python benchmarks/report.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measured-trials
+          path: |
+            benchmarks/runs.json
+            benchmarks/results.json
