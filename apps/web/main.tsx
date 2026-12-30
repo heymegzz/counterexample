@@ -1,3 +1,4 @@
+import { Finder } from './Finder'
 import { lazy, Suspense, useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Routes, Route, useLocation } from 'react-router-dom'
@@ -83,7 +84,8 @@ function App() {
               <span>GitHub</span>
               <ArrowUpRight />
             </a>
-            <NavLink to="/history" aria-label="History">
+            <Finder />
+            <NavLink to="/history" aria-label="History" title="History">
               <History />
             </NavLink>
             <NavLink to="/settings" aria-label="Settings">

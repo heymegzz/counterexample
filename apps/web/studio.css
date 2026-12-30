@@ -1004,3 +1004,143 @@ body {
     display: block;
   }
 }
+.links button.menu {
+  display: none;
+}
+.links button.hotkey {
+  width: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background: none;
+  border-radius: 5px;
+  margin-right: 7px;
+}
+.links button.hotkey:hover {
+  background: var(--hint);
+}
+.hotkey kbd {
+  display: flex;
+  align-items: center;
+  font: 12px/1 var(--mono);
+  color: var(--muted);
+  gap: 1px;
+}
+.links kbd svg {
+  width: 11px;
+  height: 11px;
+}
+.finder {
+  width: min(540px, 92vw);
+  background: var(--paper);
+  color: var(--fg);
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 110px #0004;
+}
+.finder::backdrop {
+  background: #020608a8;
+}
+.findbar {
+  display: flex;
+  align-items: center;
+  padding: 10px 17px;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+.findbar input {
+  margin: 0 !important;
+  background: none;
+  outline: none;
+  border: none;
+  flex: 1;
+  font-size: 16px;
+}
+.finder [role='listbox'] {
+  max-height: min(58vh, 403px);
+  overflow: auto;
+  padding: 7px;
+}
+.finder [role='option'] {
+  width: 100%;
+  background: none;
+  justify-content: start;
+  text-align: left;
+  border: 0;
+  padding: 11px;
+}
+.finder [role='option'] small {
+  width: 68px;
+}
+.finder [role='option'] svg {
+  margin-left: auto;
+}
+.finder [aria-selected='true'] {
+  background: var(--hint);
+  color: var(--accent);
+}
+.finder p {
+  padding: 20px;
+}
+@media (max-width: 1060px) {
+  .links .hotkey kbd {
+    display: none;
+  }
+  .links button.hotkey {
+    padding: 4px;
+    margin: 0;
+    border: none;
+  }
+}
+@media (max-width: 940px) {
+  .nav .links .menu {
+    display: flex;
+  }
+  .nav nav:not(.open) {
+    display: none;
+  }
+  .nav nav.open {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 18px 5%;
+    background: var(--paper);
+    box-shadow: 0 15px 22px #1112;
+    z-index: 12;
+  }
+  .nav nav.open a {
+    font-size: 17px;
+  }
+}
+@media (max-width: 640px) {
+  .links a:first-child,
+  .links > *:nth-child(4) {
+    display: none;
+  }
+  .nav .links {
+    gap: 1px;
+  }
+  .links .icon,
+  .links button.hotkey {
+    padding: 4px;
+  }
+  .links > *:not(:first-child) {
+    width: 28px;
+  }
+  .nav .brand {
+    font-size: 17px;
+    letter-spacing: -0.75px;
+  }
+}
+@media (max-width: 360px) {
+  .nav .links > *:nth-child(3) {
+    display: none;
+  }
+  .brand img {
+    width: 25px;
+    height: 25px;
+  }
+}
