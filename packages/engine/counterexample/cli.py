@@ -54,7 +54,7 @@ def perform(args):
                     **{**case, "data": data, "seed": args.seed, "case": i},
                     category="generated",
                 )
-            except duckdb.ConstraintException, duckdb.ConversionException:
+            except (duckdb.ConstraintException, duckdb.ConversionException):
                 continue
         raise ValueError("No valid fixtures")
     if args.action == "minimize":

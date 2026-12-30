@@ -83,7 +83,7 @@ def search(
                         return "null-left" if a[0] is None else "null-right"
                     return "increase" if a[0] < b[0] else "decrease"
             return out["category"]
-        except duckdb.ConstraintException, duckdb.ConversionException:
+        except (duckdb.ConstraintException, duckdb.ConversionException):
             return "invalid"
 
     for index in range(budget):

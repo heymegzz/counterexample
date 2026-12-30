@@ -13,7 +13,7 @@ def values(kind: str, hints: list, index: int) -> list:
             try:
                 day = date.fromisoformat(str(v))
                 days.extend(str(day + timedelta(days=d)) for d in (0, -1, 1))
-            except ValueError, OverflowError:
+            except (ValueError, OverflowError):
                 continue
         return days
     if kind == "VARCHAR":
