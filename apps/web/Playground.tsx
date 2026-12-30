@@ -1,3 +1,4 @@
+import {fixture} from '../../packages/browser-engine/import'
 import { Inputs, MapView } from './Fixture'
 import {
   Workflow,
@@ -75,10 +76,8 @@ export default function Workbench() {
   async function load(file: File) {
     try {
       if (file.size > 75000) throw Error('Maximum import 75 KB')
-      const raw = JSON.parse(await file.text())
-      if (!['ddl', 'reference', 'candidate'].every((k) => typeof raw[k] === 'string') || !raw.data)
-        throw Error('Expected a Counterexample fixture')
-      change({ ...configure(examples[1]), ...raw, title: 'Imported case', id: 'import' })
+      change(fixture(await file.text(),configure(examples[1])))
+      display('Data')
     } catch (e) {
       fail(String(e))
     }

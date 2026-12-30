@@ -63,6 +63,7 @@ export function Export({ c, s }: { c: Config; s: Step }) {
   )
 }
 export function Evidence({ r, c }: { r: Report; c: Config }) {
+  const [rerun,note]=useState(""), [testing,setTesting]=useState(false)
   const [tab, select] = useState('Difference'),
     [index, set] = useState(r.steps.length - 1)
   const s = r.steps[index]
@@ -140,12 +141,22 @@ export function Evidence({ r, c }: { r: Report; c: Config }) {
               </p>
               <div className="actions">
                 {r.steps.map((step, i) => (
-                  <button aria-pressed={index === i} key={i} onClick={() => set(i)}>
+                  <button aria-pressed={index === i} key={i} onClick={() => {note("");set(i)}} disabled={testing}>
                     Step {i} · {size(step)} rows
                   </button>
                 ))}
               </div>
-              <Dataset data={s.data} />
+              <button disabled={testing} onClick={async()=>{
+ setTesting(true)
+ note('Replaying step '+index+'…')
+ try{
+ const {start}=await import('../../packages/browser-engine/client')
+ const r=await start({...c,data:s.data},true).promise
+ if(r.steps[0]?.signature!==s.signature)throw Error('The result changed. Check ordering and deterministic expressions.')
+ note('Verified step '+index+' · '+s.signature+' · '+r.ms+' ms')
+ }catch(e){note(String(e))}finally{setTesting(false)}
+}}>Replay selected step</button> <small role="status">{rerun}</small>
+ <Dataset data={s.data} />
               <div className="split">
                 <Output title="Reference" value={s.left} marked={s.missing} />
                 <Output title="Candidate" value={s.right} marked={s.extra} />
