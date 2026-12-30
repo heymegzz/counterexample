@@ -3,7 +3,10 @@ from decimal import Decimal, InvalidOperation
 
 from hypothesis import strategies as st
 
+from .precision import precise
 
+
+@precise
 def values(kind: str, hints: list, index: int) -> list:
     if kind == "BOOLEAN":
         return [True, False]

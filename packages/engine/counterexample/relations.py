@@ -1,6 +1,9 @@
 from decimal import Decimal
 
+from .precision import precise
 
+
+@precise
 def transform(data, rule, table="", column="", record=None):
     copy = {name: [dict(row) for row in rows] for name, rows in data.items()}
     if rule == "permute":
@@ -22,6 +25,7 @@ def transform(data, rule, table="", column="", record=None):
     return copy
 
 
+@precise
 def invariant(rows, rule, index=0, expected=0, other=1):
     vals = [r[index] for r in rows]
     if rule == "unique":

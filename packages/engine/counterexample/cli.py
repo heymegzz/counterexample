@@ -1,5 +1,4 @@
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -7,7 +6,7 @@ import duckdb
 from sqlglot.errors import SqlglotError
 
 from .analysis import analyze
-from .artifacts import render, replay, serialize
+from .artifacts import read_fixture, render, replay, serialize
 from .generate import generate
 from .reduce import minimize
 from .schema import schema
@@ -20,7 +19,7 @@ def file(path):
 
 def perform(args):
     if args.action == "benchmark":
-        records = json.loads(file(args.input))
+        records = read_fixture(file(args.input))
         outcomes = {}
         for record in records[: args.budget]:
             result = replay(dict(record, data=record["witness"]))
@@ -30,10 +29,12 @@ def perform(args):
         return dict(
             category="match" if all(outcomes.values()) else "changed", cases=outcomes
         )
-    case = json.loads(file(args.input)) if args.input else {}
+    case = read_fixture(file(args.input)) if args.input else {}
     for k in ("ddl", "reference", "candidate"):
         if getattr(args, k):
             case[k] = file(getattr(args, k))
+    if args.tolerance is None:
+        args.tolerance = str(case.get("tolerance") or 0)
     if args.action == "export":
         if not args.output:
             raise ValueError("Choose an output file with -o")
@@ -102,7 +103,7 @@ def main():
     for name, default in dict(seed=42, budget=16, rows=4, offset=0).items():
         parser.add_argument("--" + name, type=int, default=default)
     parser.add_argument("--ordered", action="store_true")
-    parser.add_argument("--tolerance", default="0")
+    parser.add_argument("--tolerance", default=None)
     parser.add_argument("--format", choices=["json", "sql", "pytest"], default="json")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("-o", "--output")
