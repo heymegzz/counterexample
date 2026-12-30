@@ -3,7 +3,7 @@ import { lazy, Suspense, useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Routes, Route, useLocation } from 'react-router-dom'
 import { Moon, Sun, Menu, History, Settings, CodeXml, ArrowUpRight } from 'lucide-react'
-import { Intro, Library } from './demo'
+import { Intro } from './demo'
 import { Personal } from './Personal'
 import { Guide } from './Docs'
 import { read, save, repo, examples } from './state'
@@ -14,6 +14,7 @@ import './style.css'
 import './studio.css'
 import './desk.css'
 
+const Scenarios = lazy(() => import('./Scenarios'))
 const Bench = lazy(() => import('./Bench'))
 const Playground = lazy(() => import('./Playground'))
 function App() {
@@ -111,16 +112,7 @@ function App() {
           <Routes location={location} key={location.key}>
             <Route path="/" element={<Intro />} />
             <Route path="/playground" element={<Playground />} />
-            <Route
-              path="/examples"
-              element={
-                <>
-                  <h2>Examples</h2>
-                  <p>Each case includes a schema, two queries and a reproducible failure.</p>
-                  <Library catalog={catalog} />
-                </>
-              }
-            />
+            <Route path="/examples" element={<Scenarios catalog={catalog} />} />
             <Route path="/benchmarks" element={<Bench />} />
             <Route path="/docs" element={<Guide />} />
             <Route path="/docs/algorithms" element={<Guide algorithms />} />
