@@ -118,6 +118,7 @@ Among detections, median time in execution and comparison was 28.8 ms and p95 wa
 
 ~~~sh
 npm run lint
+npm run test:unit
 npm run build
 npx playwright install chromium
 CI=1 npm test
