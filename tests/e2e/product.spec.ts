@@ -6,7 +6,7 @@ test('disclose the joined customer, run and reduce, export then replay', async (
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/')
-  const compare = page.locator('.demofoot button')
+  const compare = page.locator('.demofoot button').last()
   await expect(compare).toBeVisible()
   await page.locator('.pitch button').click()
   await expect(page.locator('.reveal')).toContainText('Missing')

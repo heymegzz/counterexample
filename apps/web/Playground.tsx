@@ -14,9 +14,17 @@ export default function Workbench() {
   const saved = read<{ date: number; config: Config }[]>('runs', []).find(
     (s) => String(s.date) === params.get('run'),
   )
-  const [c, set] = useState<Config>(
-    () => saved?.config || (preset ? configure(preset) : read('draft', configure(examples[1]))),
-  )
+  function initial() {
+    if (saved) return saved.config
+    if (!preset) return read('draft', configure(examples[1]))
+    const cfg = configure(preset)
+    if (cfg.id === examples[0].id && params.get('owner') === '2' && cfg.data) {
+      cfg.data = structuredClone(cfg.data)
+      cfg.data.payments[1].order_id = 2
+    }
+    return cfg
+  }
+  const [c, set] = useState<Config>(initial)
   const [width, resize] = useState(302),
     [issue, fail] = useState('')
   const { run, busy, result, error, cancel, reset } = useRun()
