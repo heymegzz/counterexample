@@ -25,6 +25,11 @@ export function configure(c: Config) {
   return {
     mode: 'Differential',
     ...c,
+    ddl: c.ddl
+      .replace(/;\s*CREATE TABLE/gi, ';\n\nCREATE TABLE')
+      .replace(/, (?=[a-z_]+ (?:INT|VARCHAR|DECIMAL|BOOLEAN|DATE|TIMESTAMP|BIGINT))/gi, ',\n  ')
+      .replace(/\(id INT/gi, '(\n  id INT')
+      .replace(/\);/g, '\n);'),
     seed: read('seed', 42),
     budget: read('budget', 12),
     rows: read('rows', 4),
