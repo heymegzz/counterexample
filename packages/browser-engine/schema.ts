@@ -1,4 +1,4 @@
-import { name, parseInput } from './ast'
+import { name, parseInput } from './ast.ts'
 import { toSql } from 'pgsql-ast-parser'
 import type { Cell, Data } from './types'
 export type Column = { id: string; kind: string; nullable: boolean; key: boolean; scale: number }
