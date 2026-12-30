@@ -95,11 +95,8 @@ export function JoinTrace({ linked, onSelect, customer }: Props) {
       <button
         className="tracebutton"
         onClick={onSelect}
-        aria-label={
-          'Change which customer owns the second payment. ' +
-          (ok ? 'Both customers retained.' : 'B missing, A duplicated.')
-        }
       >
+        <span className="sr-only">Move payment #2. {ok ? 'Both customers retained.' : 'B missing, A duplicated.'}</span>
         <svg viewBox="0 0 610 446" aria-hidden="true">
           <defs>
             <pattern
