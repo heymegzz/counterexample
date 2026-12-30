@@ -1,4 +1,4 @@
-import {fixture} from '../../packages/browser-engine/import'
+import { fixture } from '../../packages/browser-engine/import'
 import { Inputs, MapView } from './Fixture'
 import {
   Workflow,
@@ -76,7 +76,7 @@ export default function Workbench() {
   async function load(file: File) {
     try {
       if (file.size > 75000) throw Error('Maximum import 75 KB')
-      change(fixture(await file.text(),configure(examples[1])))
+      change(fixture(await file.text(), configure(examples[1])))
       display('Data')
     } catch (e) {
       fail(String(e))

@@ -382,3 +382,29 @@ main .log strong {
     padding: 15px;
   }
 }
+
+.sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+main label.lookfor {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+main label.lookfor input[type='search'] {
+  padding: 12px;
+  margin: 0;
+}
+main:not(:has(.stage)) .primary:not(:disabled) {
+  background: #c33a14;
+  color: white;
+  border: 1px solid #ba360e;
+}
+main:not(:has(.stage)) .primary:hover {
+  background: #a93110;
+}

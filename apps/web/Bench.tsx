@@ -81,7 +81,14 @@ export default function Bench() {
                     {n}/{rows.length}
                   </small>
                 </div>
-                <div className="barline">
+                <meter
+                  className="sr-only"
+                  min={0}
+                  max={rows.length}
+                  value={n}
+                  aria-label={k + ' detected runs'}
+                />
+                <div className="barline" aria-hidden="true">
                   <i style={{ width: (100 * n) / rows.length + '%' }} />
                 </div>
               </div>
