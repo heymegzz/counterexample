@@ -8,7 +8,9 @@ import { Guide } from './Docs'
 import { read, save, repo, examples } from './state'
 import '@fontsource-variable/geist'
 import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/instrument-serif/latin-400-italic.css'
 import './style.css'
+import './studio.css'
 
 const Bench = lazy(() => import('./Bench'))
 const Playground = lazy(() => import('./Playground'))
@@ -62,7 +64,7 @@ function App() {
   }, [location])
   return (
     <>
-      <header>
+      <header className={location.pathname === '/' ? 'splash' : ''}>
         <div className="wrap nav">
           <Link to="/" className="brand">
             <img width="32" height="32" src={dark ? '/dark.svg' : '/mark.svg'} alt="" />

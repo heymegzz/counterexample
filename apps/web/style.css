@@ -273,41 +273,6 @@ pre {
   padding: 18px;
   margin: 10px 0;
 }
-.hero {
-  display: grid;
-  grid-template-columns: 46% 1fr;
-  gap: 4%;
-  align-items: center;
-  padding: clamp(55px, 8vw, 125px) 0;
-  min-height: min(78vh, 770px);
-}
-.kicker {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-weight: 600;
-}
-.kicker span {
-  display: block;
-  width: 20px;
-  height: 3px;
-  background: #e94b28;
-}
-.pitch p {
-  font-size: clamp(17px, 1.47vw, 21px);
-  line-height: 1.5;
-  max-width: 45ch;
-  margin: 0 0 30px;
-}
-.pitch .actions > * {
-  padding: 13px 19px;
-  font-size: 15px;
-}
-.local {
-  margin-top: 22px;
-  gap: 7px;
-}
-.demo,
 .panel,
 .editor,
 .graph > div,
@@ -317,118 +282,18 @@ pre {
   border-radius: 9px;
   overflow: hidden;
 }
-.demo {
-  box-shadow:
-    0 16px 34px -15px #25271823,
-    0 2px 4px #23262306;
-}
-.demo > .toolbar,
-.demofoot {
-  padding: 14px 22px;
-}
-.demo > .toolbar {
-  background: var(--hint);
-  border-bottom: 1px solid var(--line);
-}
-.codepair,
-.totals,
 .split,
 .library {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr;
 }
-.codepair > div,
-.totals > div {
-  padding: 20px;
-}
-.codepair > div + div,
-.totals > div + div {
-  border-left: 1px solid var(--line);
-}
-.codepair pre {
-  background: none;
-  padding: 0;
-  margin-bottom: 0;
-  letter-spacing: -0.025em;
-  font-size: clamp(11px, 0.91vw, 13px);
-}
-.codepair b {
-  color: var(--ok);
-}
-.codepair i {
-  font-style: normal;
-}
-mark,
-.changed,
-.reveal tbody {
-  color: var(--accent);
+.changed {
   background: var(--warm);
-}
-.totals,
-.demofoot {
-  border-top: 1px solid var(--line);
-}
-.totals {
-  position: relative;
-}
-.totals strong {
-  font-size: 36px;
-  letter-spacing: -0.05em;
-  font-weight: 550;
-}
-.totals > span {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  width: 34px;
-  line-height: 32px;
-  text-align: center;
-  border-radius: 50%;
-  font-size: 19px;
-}
-.demofoot strong {
-  font: 13px var(--mono);
-  gap: 5px;
-}
-.demofoot button {
-  border: none;
-  background: var(--fg);
-  color: var(--bg);
-}
-.demofoot svg {
-  width: 13px;
-}
-.reveal,
-.demo > p {
-  padding: 16px 20px;
-}
-.reveal p {
-  font-size: 14px;
-  margin: 12px 0;
+  color: var(--accent);
 }
 .band {
   padding: 65px 0;
   border-top: 1px solid var(--line);
-}
-.flow {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-top: 30px;
-}
-.flow div {
-  flex: 1;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 18px;
-}
-.flow b,
-.flow em {
-  display: inline-block;
-  margin-top: 8px;
 }
 .library {
   border-top: 1px solid var(--line);
