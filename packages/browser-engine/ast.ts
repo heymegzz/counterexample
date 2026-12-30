@@ -1,5 +1,7 @@
 import { parse, toSql } from 'pgsql-ast-parser'
 
+import { Decimal } from 'decimal.js'
+
 const functions = new Set(
   'count min max sum avg abs round lower upper coalesce nullif length exists'.split(' '),
 )
@@ -8,11 +10,58 @@ export function name(s: string) {
   if (!names.test(s) || s.length > 48) throw Error('Use simple table and column names')
   return s.toLowerCase()
 }
+// pgsql-ast-parser coerces numeric nodes to Number. Only the source range of a
+// validated numeric leaf is allowed back into the printer. Never splice raw SQL.
+// The parser treats 1e5 as "1 AS e5". Mask exponent literals with equal-width
+// integer tokens so that offsets (including those in later statements) survive.
+const token = /'(?:''|[^'])*'|"(?:""|[^"])*"|[a-z_]\w*|(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/gi
+const numberToken = /^-?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i
+
+function restore(value: unknown, source: string) {
+  if (!value || typeof value !== 'object') return
+  const node = value as {
+    type?: string
+    value?: unknown
+    _location?: { start: number; end: number }
+  }
+  const range = node._location
+  delete node._location
+  if (node.type === 'integer' || node.type === 'numeric') {
+    const raw = range && source.slice(range.start, range.end)
+    if (!raw || !numberToken.test(raw) || raw.length > 128)
+      throw Error('Unsupported numeric literal')
+    if (/e/i.test(raw)) {
+      const magnitude = new Decimal(raw).abs()
+      if (!magnitude.isZero() && (magnitude.lt('1e-307') || magnitude.gt('1e308')))
+        throw Error('Scientific literal outside the supported DOUBLE range')
+    } else if (raw.replace(/^[+-]?0*/, '').replace('.', '').length > 38) {
+      throw Error('Use at most 38 digits for exact DuckDB literals')
+    }
+    node.value = raw
+  }
+  for (const child of Object.values(value)) restore(child, source)
+}
+
+function maskExponents(source: string) {
+  return source.replace(token, (raw: string, offset: number) => {
+    if (!numberToken.test(raw)) return raw
+    if (/[A-Za-z_]/.test(source[offset + raw.length] || ''))
+      throw Error('Separate numbers and identifiers')
+    if (!/e/i.test(raw)) return raw
+    const prefix = source.slice(0, offset).trimEnd()
+    if (/\b(?:numeric|decimal|varchar)\s*\(\s*(?:\d+\s*,\s*)?$/i.test(prefix))
+      throw Error('Use integral type parameters')
+    return '1'.repeat(raw.length)
+  })
+}
+
 export function parseInput(sql: string) {
   if (!sql.trim() || sql.length > 8000 || /--|\/\*|[$\\]|[^\x20-\x7E\n\r\t\u0080-\uffff]/.test(sql))
     throw Error('Enter 1–8000 characters without comments or escape syntax')
   try {
-    return parse(sql)
+    const ast = parse(maskExponents(sql), { locationTracking: true })
+    restore(ast, sql)
+    return ast
   } catch (e) {
     throw Error('SQL parsing failed. ' + String(e).split('\n').slice(0, 5).join('\n').slice(0, 280))
   }
