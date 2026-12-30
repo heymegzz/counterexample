@@ -59,7 +59,7 @@ header {
 nav a:hover {
   color: var(--accent);
 }
-.links > *:not(:first-child) {
+.links > a:not(:first-child), .links > button.icon:not(.menu) {
   display: grid;
   place-items: center;
   width: 29px;
@@ -984,7 +984,7 @@ body {
   }
 }
 @media (max-width: 360px) {
-  .links > *:nth-child(3) {
+  .links > a[aria-label=History] {
     display: none;
   }
   .brand {
@@ -1117,7 +1117,7 @@ body {
 }
 @media (max-width: 640px) {
   .links a:first-child,
-  .links > *:nth-child(4) {
+  .links > a[aria-label=Settings] {
     display: none;
   }
   .nav .links {
@@ -1127,7 +1127,7 @@ body {
   .links button.hotkey {
     padding: 4px;
   }
-  .links > *:not(:first-child) {
+  .links > a:not(:first-child), .links > button.icon:not(.menu) {
     width: 28px;
   }
   .nav .brand {
@@ -1136,7 +1136,7 @@ body {
   }
 }
 @media (max-width: 360px) {
-  .nav .links > *:nth-child(3) {
+  .nav .links > a[aria-label=History] {
     display: none;
   }
   .brand img {

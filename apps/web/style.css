@@ -451,21 +451,6 @@ details {
   padding: 12px;
   border: 1px solid var(--line);
 }
-.graph > div {
-  padding: 10px;
-  cursor: grab;
-  touch-action: none;
-  margin-bottom: 10px;
-  overflow-wrap: anywhere;
-}
-.graph small,
-.graph b {
-  display: block;
-  font: 12px/1.75 var(--mono);
-}
-.graph b {
-  color: var(--accent);
-}
 .split {
   gap: 12px;
 }
