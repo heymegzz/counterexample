@@ -1,11 +1,12 @@
+import { exactJSON } from './exact.ts'
 import type { Data, Config, Result } from './types'
-import { Decimal } from 'decimal.js'
+import { Decimal } from './exact.ts'
 export function transform(data: Data, c: Config) {
   const next = structuredClone(data)
   const rows = next[c.table || '']
   const field = c.field || ''
   if (c.rule === 'Append record') {
-    const record = JSON.parse(c.record || '{}')
+    const record = exactJSON(c.record || '{}')
     if (!rows || rows.length >= 32 || !Object.keys(record).length)
       throw Error('Choose target table and provide the unrelated or cancelled row')
     rows.push(record)
@@ -16,7 +17,7 @@ export function transform(data: Data, c: Config) {
     if (!rows?.length || rows[0][field] == null || rows.length >= 32) return
     const half = new Decimal(String(rows[0][field])).div(2)
     if (!half.isInteger()) return
-    const overrides = JSON.parse(c.record || '{}')
+    const overrides = exactJSON(c.record || '{}')
     if (Object.keys(overrides).some((k) => k !== c.expected))
       throw Error('Only override the new primary key')
     rows[0][field] = half.toFixed()

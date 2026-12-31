@@ -1,15 +1,15 @@
 import argparse
-import json
 import sys
 from pathlib import Path
 
 import duckdb
 from sqlglot.errors import SqlglotError
 
-from .analysis import analyze
-from .artifacts import render, replay, serialize
+from .artifacts import read_fixture, render, replay, serialize
+from .execute import InvalidInput
 from .generate import generate
-from .reduce import minimize
+from .plan import bindings
+from .reduce import reduce_case
 from .schema import schema
 from .search import compare, search
 
@@ -20,7 +20,7 @@ def file(path):
 
 def perform(args):
     if args.action == "benchmark":
-        records = json.loads(file(args.input))
+        records = read_fixture(file(args.input))
         outcomes = {}
         for record in records[: args.budget]:
             result = replay(dict(record, data=record["witness"]))
@@ -30,10 +30,17 @@ def perform(args):
         return dict(
             category="match" if all(outcomes.values()) else "changed", cases=outcomes
         )
-    case = json.loads(file(args.input)) if args.input else {}
+    case = read_fixture(file(args.input)) if args.input else {}
     for k in ("ddl", "reference", "candidate"):
         if getattr(args, k):
             case[k] = file(getattr(args, k))
+    sampling = dict(
+        profile=args.profile or case.get("profile", "edge"),
+        domains=case.get("domains"),
+        rules=case.get("rules"),
+    )
+    if args.tolerance is None:
+        args.tolerance = str(case.get("tolerance") or 0)
     if args.action == "export":
         if not args.output:
             raise ValueError("Choose an output file with -o")
@@ -44,28 +51,21 @@ def perform(args):
     ddl = case["ddl"]
     a, b = case.get("reference", "SELECT 1"), case.get("candidate", "SELECT 1")
     if args.action == "generate":
-        hints = analyze(a)["literals"] + analyze(b)["literals"]
         model = schema(ddl)
+        hints = bindings(model, a, b)
         for i in range(args.offset, args.offset + args.budget):
-            data = generate(model, hints, args.seed, i, args.rows)
+            data = generate(model, hints, args.seed, i, args.rows, **sampling)
             try:
                 compare(ddl, data, a, b)
                 return dict(
                     **{**case, "data": data, "seed": args.seed, "case": i},
                     category="generated",
                 )
-            except duckdb.ConstraintException, duckdb.ConversionException:
+            except InvalidInput:
                 continue
         raise ValueError("No valid fixtures")
     if args.action == "minimize":
-
-        def evaluate(data):
-            try:
-                return replay(dict(case, data=data))["category"]
-            except duckdb.ConstraintException:
-                return "invalid"
-
-        result = minimize(case["data"], evaluate, args.budget)
+        result = reduce_case(case, args.budget, args.simplify)
         return {**case, **result}
     return dict(
         ddl=ddl,
@@ -82,13 +82,20 @@ def perform(args):
             args.rows,
             args.ordered or case.get("ordered", False),
             args.tolerance,
+            **sampling,
+            simplify=args.simplify,
+            priority=args.priority or case.get("priority", "deterministic"),
         ),
     )
 
 
 def main():
+    if sys.argv[1:2] == ["review"]:
+        from .review import main as check_changes
+
+        return check_changes(sys.argv[2:])
     parser = argparse.ArgumentParser(
-        description="Search for relational witnesses in trusted local files"
+        description="Search trusted local files. Use counterexample review --help for Git checks."
     )
     parser.add_argument(
         "action", choices="compare generate minimize benchmark export replay".split()
@@ -101,8 +108,11 @@ def main():
     parser.add_argument("--candidate")
     for name, default in dict(seed=42, budget=16, rows=4, offset=0).items():
         parser.add_argument("--" + name, type=int, default=default)
+    parser.add_argument("--priority", choices=["deterministic", "forest"], default=None)
+    parser.add_argument("--profile", choices=["realistic", "edge"], default=None)
+    parser.add_argument("--simplify", action="store_true")
     parser.add_argument("--ordered", action="store_true")
-    parser.add_argument("--tolerance", default="0")
+    parser.add_argument("--tolerance", default=None)
     parser.add_argument("--format", choices=["json", "sql", "pytest"], default="json")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("-o", "--output")

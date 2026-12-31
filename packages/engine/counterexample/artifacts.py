@@ -18,9 +18,31 @@ def replay(case):
     )
 
 
+def exact_int(value):
+    return str(value) if abs(int(value)) > (1 << 53) - 1 else int(value)
+
+
+def read_fixture(text):
+    return json.loads(text, parse_int=exact_int, parse_float=str)
+
+
+def portable(value):
+    if isinstance(value, dict):
+        return {k: portable(v) for k, v in value.items()}
+    if isinstance(value, (tuple, list)):
+        return [portable(v) for v in value]
+    if type(value) is int:
+        return exact_int(value)
+    return value
+
+
 def serialize(value):
     return json.dumps(
-        value, default=printable, allow_nan=False, indent=2, ensure_ascii=False
+        portable(value),
+        default=printable,
+        allow_nan=False,
+        indent=2,
+        ensure_ascii=False,
     )
 
 
@@ -38,7 +60,8 @@ def render(case, kind):
     result = replay(case)
     saved = {
         **case,
-        "version": 1,
+        "version": 2,
+        "numericEncoding": "exact-strings",
         "engine": "0.1.0",
         "expectedOutput": result["left"],
         "observed": result["right"],

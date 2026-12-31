@@ -1,0 +1,31 @@
+name: SQL regression review
+on:
+  pull_request:
+    paths: ['**.sql', '.counterexample.yml', '.github/workflows/sql-review.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Check for trusted mapping on initial installation
+        id: ready
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git cat-file -e "$BASE:.counterexample.yml" 2>/dev/null; then
+            echo 'configured=yes' >> "$GITHUB_OUTPUT"
+          else
+            echo "Install a mapping on the base branch first." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: heymegzz/counterexample@83d3c304fc31ea42c512255b730a86e6303c6a63
+        if: steps.ready.outputs.configured == 'yes'
+        with:
+          base: ${{ github.event.pull_request.base.sha }}
+          head: ${{ github.event.pull_request.head.sha }}

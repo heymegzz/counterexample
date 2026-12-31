@@ -1,0 +1,173 @@
+{
+  "commit": "c4d29bea8d94c7bac5005abd7add568ddee2bda8",
+  "workload": "Bench v1",
+  "historical": "benchmarks/results.json",
+  "reproduced": {
+    "machine": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.5",
+    "versions": {
+      "duckdb": "2.0.1",
+      "sqlglot": "30.41.0",
+      "scikit-learn": "1.10.0"
+    },
+    "mutations": 154,
+    "controls": 14,
+    "seeds": [
+      42,
+      97
+    ],
+    "budget": 12,
+    "detected": 273,
+    "runs": 308,
+    "falsePositives": 0,
+    "medianMs": 32.8179580392316,
+    "p95Ms": 156.24409213196486,
+    "meanCases": 3.7948717948717947,
+    "reduction": 0.3905982905982906,
+    "byFamily": {
+      "distinct": [
+        21,
+        42
+      ],
+      "empty": [
+        42,
+        42
+      ],
+      "group": [
+        21,
+        28
+      ],
+      "logic": [
+        14,
+        14
+      ],
+      "null": [
+        42,
+        42
+      ],
+      "predicate": [
+        42,
+        42
+      ],
+      "sign": [
+        35,
+        42
+      ],
+      "threshold": [
+        56,
+        56
+      ]
+    },
+    "repeatable": 133,
+    "experiments": {
+      "validation": [
+        {
+          "name": "random",
+          "runs": 56,
+          "found": 56,
+          "mean": 2.4107142857142856,
+          "medianMs": 22.584416437894106,
+          "inferenceMs": 0.002356460234815521
+        },
+        {
+          "name": "heuristic",
+          "runs": 56,
+          "found": 56,
+          "mean": 1.0714285714285714,
+          "medianMs": 11.772208439651877,
+          "inferenceMs": 0.001456873308468078
+        },
+        {
+          "name": "logistic",
+          "runs": 56,
+          "found": 56,
+          "mean": 1.4642857142857142,
+          "medianMs": 12.264687509741634,
+          "inferenceMs": 0.2282477736506345,
+          "trainMs": 83.4832910913974
+        },
+        {
+          "name": "forest",
+          "runs": 56,
+          "found": 56,
+          "mean": 3.2857142857142856,
+          "medianMs": 42.72614506771788,
+          "inferenceMs": 1.5132626410507197,
+          "trainMs": 73.54625000152737
+        },
+        {
+          "name": "boost",
+          "runs": 56,
+          "found": 56,
+          "mean": 2.9107142857142856,
+          "medianMs": 26.405563054140657,
+          "inferenceMs": 0.10203349769913725,
+          "trainMs": 61.23237498104572
+        }
+      ],
+      "test": [
+        {
+          "name": "random",
+          "runs": 70,
+          "found": 56,
+          "mean": 3.8392857142857144,
+          "medianMs": 50.97806197591126,
+          "inferenceMs": 0.0019351918516414507
+        },
+        {
+          "name": "heuristic",
+          "runs": 70,
+          "found": 56,
+          "mean": 2.875,
+          "medianMs": 22.14854152407497,
+          "inferenceMs": 0.0014000156495187963
+        },
+        {
+          "name": "logistic",
+          "runs": 70,
+          "found": 56,
+          "mean": 2.375,
+          "medianMs": 21.28147950861603,
+          "inferenceMs": 0.04282983884747539,
+          "trainMs": 4.558625048957765
+        },
+        {
+          "name": "forest",
+          "runs": 70,
+          "found": 56,
+          "mean": 6.125,
+          "medianMs": 88.64727040054277,
+          "inferenceMs": 1.7003649180488927,
+          "trainMs": 35.03758297301829
+        },
+        {
+          "name": "boost",
+          "runs": 70,
+          "found": 56,
+          "mean": 4.625,
+          "medianMs": 55.01025007106364,
+          "inferenceMs": 0.18808928351583226,
+          "trainMs": 100.86537501774728
+        }
+      ]
+    }
+  },
+  "sameNonTimingTrials": 336,
+  "verifiedLabels": 168,
+  "coverage": {
+    "covered_lines": 465,
+    "num_statements": 479,
+    "percent_covered": 96.27586206896552,
+    "percent_covered_display": "96",
+    "missing_lines": 14,
+    "excluded_lines": 0,
+    "percent_statements_covered": 97.07724425887265,
+    "percent_statements_covered_display": "97",
+    "num_branches": 246,
+    "num_partial_branches": 13,
+    "covered_branches": 233,
+    "missing_branches": 13,
+    "percent_branches_covered": 94.71544715447155,
+    "percent_branches_covered_display": "95"
+  }
+}

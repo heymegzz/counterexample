@@ -1,7 +1,10 @@
 from collections import Counter
 from decimal import Decimal
 
+from .precision import precise
 
+
+@precise
 def compatible(a, b, tolerance):
     if (
         isinstance(a, (int, float, Decimal))

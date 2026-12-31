@@ -39,7 +39,7 @@ export default function Workbench() {
   const [c, set] = useState<Config>(initial)
   const [width, resize] = useState(302),
     [issue, fail] = useState('')
-  const { run, busy, result, error, cancel, reset } = useRun()
+  const { run, busy, result, error, cancel, reset, progress } = useRun()
   const [view, display] = useState('Schema')
   const entries = [
     ['Schema', Braces],
@@ -213,7 +213,7 @@ export default function Workbench() {
             {busy ? (
               <div className="running" role="status">
                 <span className="activity" />
-                Running local DuckDB checks… Escape to stop.
+                {progress || 'Loading DuckDB…'} · Escape to cancel
               </div>
             ) : result ? (
               <Evidence r={result} c={c} />

@@ -1,5 +1,5 @@
 import type { Result, Config, Cell } from './types'
-import { Decimal } from 'decimal.js'
+import { Decimal } from './exact.ts'
 const numeric = /^(U?(TINYINT|SMALLINT|INTEGER|BIGINT|HUGEINT)|DECIMAL|FLOAT|DOUBLE)/
 export function compare(left: Result, right: Result, c: Config) {
   const eps = new Decimal(c.tolerance || 0)

@@ -9,6 +9,10 @@ export type Config = {
   ddl: string
   reference: string
   candidate: string
+  profile?: 'realistic' | 'edge'
+  domains?: Record<string, Cell[]>
+  probes?: number
+  rules?: import('./contracts').Relation[]
   seed: number
   budget: number
   rows: number
@@ -33,9 +37,17 @@ export type Step = {
   missing: Cell[][]
   extra: Cell[][]
   signature: string
+  change?: string
   transformed?: Data
 }
 export type Report = {
+  proposed?: number
+  duplicates?: number
+  startupMs?: number
+  trace?: string[]
+  reductionMs?: number
+  status?: string
+  diagnosis?: ReturnType<typeof import('./diagnosis').diagnose>
   tested: number
   skipped: number
   iterations: number

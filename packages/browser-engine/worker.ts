@@ -1,7 +1,10 @@
-import { Decimal } from 'decimal.js'
+import { correlate } from './contracts'
+import { diagnose } from './diagnosis'
+const status = (progress: string) => self.postMessage({ progress })
+import { Decimal } from './exact.ts'
 import { tables } from './schema'
 import { inspect } from './ast'
-import { sample } from './sample'
+import { plan, targets } from './sample'
 import { open } from './runtime'
 import { property, transform } from './properties'
 import { compare } from './compare'
@@ -28,7 +31,13 @@ async function search(c: Config, replay: boolean) {
     b = meta || inv ? a : inspect(c.candidate)
   const hints = [...a.hints, ...b.hints]
   const analysis = [...a.structure, ...(inv || meta ? [] : b.structure)]
+  const propose = plan(model, targets(model, [...a.facts, ...b.facts]), c)
+  status('Starting local DuckDB · loading the engine')
   const run = await open(model)
+  const startupMs = Math.round(performance.now() - start)
+  const seen = new Set<string>()
+  let proposed = 0,
+    duplicates = 0
   let tested = 0,
     skipped = 0
   function evaluate(data: Data): Step | undefined {
@@ -64,7 +73,7 @@ async function search(c: Config, replay: boolean) {
       }
       return { data, left, right, transformed, ...compare(left, right, c) }
     } catch (error) {
-      if (/Constraint Error|Conversion Error|Out of Range Error/.test(String(error))) return
+      if (String(error).includes('Fixture constraint:')) return
       throw error
     }
   }
@@ -80,7 +89,16 @@ async function search(c: Config, replay: boolean) {
     reason: '',
   }
   for (let n = 0; n < (replay ? 1 : c.budget); n++) {
-    const data = c.data && n === 0 ? c.data : sample(model, hints, c, n - (c.data ? 1 : 0))
+    const data = c.data && n === 0 ? c.data : propose(n - (c.data ? 1 : 0))
+    proposed++
+    if (!(n === 0 && c.data)) correlate(model, data, c.rules)
+    const fingerprint = JSON.stringify(data)
+    if (seen.has(fingerprint)) {
+      duplicates++
+      continue
+    }
+    seen.add(fingerprint)
+    status('Executing DuckDB · fixture ' + (n + 1) + ' of ' + (replay ? 1 : c.budget))
     const step = evaluate(data)
     if (!step) {
       if (c.data && n === 0) throw Error('Invalid supplied fixture or unmet relation preconditions')
@@ -92,16 +110,33 @@ async function search(c: Config, replay: boolean) {
     if (step.signature !== 'match') {
       report.outcome =
         step.signature === 'incompatible' ? 'Incomparable outputs' : 'Counterexample found'
-      report.reason = reason(c, step)
+
       if (!replay && step.signature !== 'incompatible')
-        Object.assign(report, shrink(step, evaluate, 60, c.simplify))
+        Object.assign(report, shrink(step, evaluate, model, c, status))
+      const last = report.steps.at(-1)!
+      report.reason = reason(c, last)
+      report.diagnosis = diagnose(
+        meta || inv ? { ...c, candidate: '' } : c,
+        last,
+        model,
+        [...a.facts, ...b.facts],
+        report.reason,
+      )
       break
     }
   }
   report.outcome ||= tested
     ? 'No differences found in the tested cases.'
     : 'Inconclusive · no valid cases'
-  return { ...report, tested, skipped, ms: Math.round(performance.now() - start) }
+  return {
+    ...report,
+    proposed,
+    duplicates,
+    startupMs,
+    tested,
+    skipped,
+    ms: Math.round(performance.now() - start),
+  }
 }
 self.onmessage = async ({ data }) => {
   try {

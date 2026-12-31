@@ -1,3 +1,4 @@
+import { exactJSON } from '../../packages/browser-engine/exact'
 import { useState } from 'react'
 import type { Config, Data } from '../../packages/browser-engine/types'
 import { tables } from '../../packages/browser-engine/schema'
@@ -9,7 +10,7 @@ export function Inputs({ c, change }: { c: Config; change: (v: Partial<Config>) 
   const [error, fail] = useState('')
   function apply() {
     try {
-      const data: Data = JSON.parse(draft || '')
+      const data: Data = exactJSON(draft || '')
       const model = tables(c.ddl)
       if (
         !data ||

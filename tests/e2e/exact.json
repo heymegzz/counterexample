@@ -1,0 +1,535 @@
+[
+  {
+    "id": "literal-0",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT 9007199254740991 AS v FROM x",
+    "candidate": "SELECT 0 AS v FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "9007199254740991"
+      ]
+    ],
+    "right": [
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "literal-1",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT 9007199254740992 AS v FROM x",
+    "candidate": "SELECT 0 AS v FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "9007199254740992"
+      ]
+    ],
+    "right": [
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "literal-2",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT 9007199254740993 AS v FROM x",
+    "candidate": "SELECT 0 AS v FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "9007199254740993"
+      ]
+    ],
+    "right": [
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "literal-3",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT 9223372036854775807 AS v FROM x",
+    "candidate": "SELECT 0 AS v FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "9223372036854775807"
+      ]
+    ],
+    "right": [
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "literal-4",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT -9223372036854775808 AS v FROM x",
+    "candidate": "SELECT 0 AS v FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "-9223372036854775808"
+      ]
+    ],
+    "right": [
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "literal-5",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT -9007199254740993 AS v FROM x",
+    "candidate": "SELECT 0 AS v FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "-9007199254740993"
+      ]
+    ],
+    "right": [
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "literal-6",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT 0.000000000000000001 AS v FROM x",
+    "candidate": "SELECT 0 AS v FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "0.000000000000000001"
+      ]
+    ],
+    "right": [
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "literal-7",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT 0.123456789012345678 AS v FROM x",
+    "candidate": "SELECT 0 AS v FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "0.123456789012345678"
+      ]
+    ],
+    "right": [
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "literal-8",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT -0.012340000000000001 AS v FROM x",
+    "candidate": "SELECT 0 AS v FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "-0.012340000000000001"
+      ]
+    ],
+    "right": [
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "literal-9",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT 99999999999999999999.123456789012345678 AS v FROM x",
+    "candidate": "SELECT 0 AS v FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "99999999999999999999.123456789012345678"
+      ]
+    ],
+    "right": [
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "literal-10",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT 1.2000 AS v FROM x",
+    "candidate": "SELECT 0 AS v FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "1.2000"
+      ]
+    ],
+    "right": [
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "adjacent",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT 9007199254740992 AS k FROM x",
+    "candidate": "SELECT 9007199254740993 AS k FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "9007199254740992"
+      ]
+    ],
+    "right": [
+      [
+        "9007199254740993"
+      ]
+    ]
+  },
+  {
+    "id": "scaled",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT 1e-7",
+    "candidate": "SELECT 2e-7",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "1e-07"
+      ]
+    ],
+    "right": [
+      [
+        "2e-07"
+      ]
+    ]
+  },
+  {
+    "id": "sum",
+    "ddl": "CREATE TABLE x(k INTEGER)",
+    "reference": "SELECT SUM(0.123456789012345678) FROM x",
+    "candidate": "SELECT SUM(0.123456789012345679) FROM x",
+    "data": {
+      "x": [
+        {
+          "k": 1
+        }
+      ]
+    },
+    "left": [
+      [
+        "0.123456789012345678"
+      ]
+    ],
+    "right": [
+      [
+        "0.123456789012345679"
+      ]
+    ]
+  },
+  {
+    "id": "bill",
+    "ddl": "CREATE TABLE billing(id BIGINT)",
+    "reference": "SELECT id FROM billing WHERE id >= 9007199254740993",
+    "candidate": "SELECT id FROM billing WHERE id>=9007199254740992",
+    "data": {
+      "billing": [
+        {
+          "id": "9007199254740992"
+        }
+      ]
+    },
+    "left": [],
+    "right": [
+      [
+        "9007199254740992"
+      ]
+    ]
+  },
+  {
+    "id": "date",
+    "ddl": "CREATE TABLE visits(lab VARCHAR, slot DATE)",
+    "reference": "SELECT lab FROM visits WHERE slot >= '2024-02-29'",
+    "candidate": "SELECT lab FROM visits WHERE slot > '2024-02-29'",
+    "data": {
+      "visits": [
+        {
+          "lab": "E",
+          "slot": "2024-02-29"
+        }
+      ]
+    },
+    "left": [
+      [
+        "E"
+      ]
+    ],
+    "right": []
+  },
+  {
+    "id": "fx",
+    "ddl": "CREATE TABLE rates(rate DECIMAL(38,18))",
+    "reference": "SELECT rate FROM rates",
+    "candidate": "SELECT rate+0.000000000000000001 FROM rates",
+    "data": {
+      "rates": [
+        {
+          "rate": "0.012345678901234567"
+        }
+      ]
+    },
+    "left": [
+      [
+        "0.012345678901234567"
+      ]
+    ],
+    "right": [
+      [
+        "0.012345678901234568"
+      ]
+    ]
+  },
+  {
+    "id": "classes",
+    "ddl": "CREATE TABLE enrolled(student INT,course INT,PRIMARY KEY(student,course))",
+    "reference": "SELECT COUNT(DISTINCT student) FROM enrolled",
+    "candidate": "SELECT COUNT(*) FROM enrolled",
+    "data": {
+      "enrolled": [
+        {
+          "student": 21,
+          "course": 2
+        },
+        {
+          "student": 21,
+          "course": 4
+        }
+      ]
+    },
+    "left": [
+      [
+        "1"
+      ]
+    ],
+    "right": [
+      [
+        "2"
+      ]
+    ]
+  },
+  {
+    "id": "airports",
+    "ddl": "CREATE TABLE departures(hub VARCHAR,rank_id INT)",
+    "reference": "SELECT hub FROM departures ORDER BY rank_id",
+    "candidate": "SELECT hub FROM departures ORDER BY rank_id DESC",
+    "data": {
+      "departures": [
+        {
+          "hub": "LHR",
+          "rank_id": 1
+        },
+        {
+          "hub": "BLR",
+          "rank_id": 2
+        }
+      ]
+    },
+    "left": [
+      [
+        "LHR"
+      ],
+      [
+        "BLR"
+      ]
+    ],
+    "right": [
+      [
+        "BLR"
+      ],
+      [
+        "LHR"
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "blank",
+    "ddl": "CREATE TABLE visits(note VARCHAR)",
+    "reference": "SELECT note FROM visits",
+    "candidate": "SELECT lower(note) FROM visits",
+    "data": {
+      "visits": [
+        {
+          "note": "NYC"
+        },
+        {
+          "note": "nyc"
+        },
+        {
+          "note": ""
+        },
+        {
+          "note": null
+        }
+      ]
+    },
+    "left": [
+      [
+        "NYC"
+      ],
+      [
+        "nyc"
+      ],
+      [
+        ""
+      ],
+      [
+        null
+      ]
+    ],
+    "right": [
+      [
+        "nyc"
+      ],
+      [
+        "nyc"
+      ],
+      [
+        ""
+      ],
+      [
+        null
+      ]
+    ]
+  },
+  {
+    "id": "cohorts",
+    "ddl": "CREATE TABLE kids(id INT PRIMARY KEY);CREATE TABLE renewals(id INT PRIMARY KEY,kid INT REFERENCES kids(id))",
+    "reference": "SELECT COUNT(*) FROM kids k LEFT JOIN renewals r ON r.kid=k.id",
+    "candidate": "SELECT COUNT(*) FROM kids k JOIN renewals r ON r.kid=k.id",
+    "data": {
+      "kids": [
+        {
+          "id": 11
+        },
+        {
+          "id": 12
+        }
+      ],
+      "renewals": [
+        {
+          "id": 1,
+          "kid": 11
+        },
+        {
+          "id": 2,
+          "kid": 11
+        }
+      ]
+    },
+    "left": [
+      [
+        "3"
+      ]
+    ],
+    "right": [
+      [
+        "2"
+      ]
+    ]
+  }
+]

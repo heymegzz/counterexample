@@ -1,0 +1,18 @@
+version: 1
+policy: strict
+inconclusive: warn
+formats: [json, sql, pytest]
+defaults:
+  mode: bag
+  budget: 12
+  seed: 42
+  rows: 4
+  tolerance: "0"
+ignore:
+  - review-demo/schema.sql
+queries:
+  review-demo/revenue.sql:
+    schema: review-demo/schema.sql
+  review-demo/settlements.sql:
+    schema: review-demo/schema.sql
+    mode: ordered

@@ -54,7 +54,13 @@ export async function open(model: Table[]) {
   return (data: Data, queries: string[]) => {
     run('BEGIN TRANSACTION')
     try {
-      for (const sql of inserts(model, data)) run(sql)
+      try {
+        for (const sql of inserts(model, data)) run(sql)
+      } catch (e) {
+        if (/Constraint Error|Conversion Error|Out of Range Error/.test(String(e)))
+          throw Error('Fixture constraint: ' + String(e).slice(0, 300))
+        throw e
+      }
       return queries.map(query)
     } finally {
       run('ROLLBACK')

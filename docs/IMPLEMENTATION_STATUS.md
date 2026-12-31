@@ -1,3 +1,7 @@
+# Second iteration
+
+[AUDIT](AUDIT_V2.md) · Branch feat/counterexample-v2 · Baseline reproduced. Engine corrections, review integration, study, product work and release checks pending.
+
 # v0.1.0 implementation record
 
 | Milestone | Evidence | Boundary |

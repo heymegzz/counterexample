@@ -86,7 +86,7 @@ function FreshCase() {
             const next = result ? seed + 1 : seed
             setSeed(next)
             void run(
-              { ...configure(c), budget: 12, rows: 4, data: undefined, seed: next },
+              { ...configure(c), profile: 'realistic', budget: 12, rows: 4, data: undefined, seed: next },
               false,
               true,
             )

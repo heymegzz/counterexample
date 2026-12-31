@@ -1,13 +1,11 @@
 from decimal import Decimal
 from time import perf_counter
 
-import duckdb
-
-from .analysis import analyze
 from .compare import diff
-from .execute import execute
+from .execute import InvalidInput, execute
 from .generate import generate
-from .reduce import minimize
+from .plan import bindings
+from .reduce import reduce_case
 from .schema import schema
 
 
@@ -62,13 +60,23 @@ def search(
     ordered=False,
     tolerance=0,
     shrink=True,
+    *,
+    profile="edge",
+    domains=None,
+    rules=None,
+    priority="deterministic",
+    reduce_budget=64,
+    simplify=False,
 ):
+    if priority not in ("deterministic", "forest") or not 1 <= reduce_budget <= 100:
+        raise ValueError("Invalid priority or minimization budget")
     if not 1 <= budget <= 100:
         raise ValueError("Budget must be 1–100")
-    model = schema(ddl)
-    hints = analyze(reference)["literals"] + analyze(candidate)["literals"]
     start = perf_counter()
-    tested = 0
+    model = schema(ddl)
+    hints = bindings(model, reference, candidate)
+    tested = invalid = duplicates = attempted = 0
+    seen = set()
 
     def check(data):
         try:
@@ -83,28 +91,79 @@ def search(
                         return "null-left" if a[0] is None else "null-right"
                     return "increase" if a[0] < b[0] else "decrease"
             return out["category"]
-        except duckdb.ConstraintException, duckdb.ConversionException:
+        except InvalidInput:
             return "invalid"
 
-    for index in range(budget):
-        data = generate(model, hints, seed, index, rows)
+    def proposals():
+        for n in range(max(14, budget) if priority == "forest" else budget):
+            yield (
+                n,
+                generate(
+                    model,
+                    hints,
+                    seed,
+                    n,
+                    rows,
+                    profile=profile,
+                    domains=domains,
+                    rules=rules,
+                ),
+            )
+
+    def diagnostics():
+        return dict(
+            generated=attempted,
+            valid=tested,
+            invalid=invalid,
+            duplicates=duplicates,
+            priority=priority,
+            profile=profile,
+            exhausted=attempted == budget,
+            proposed=max(14, budget) if priority == "forest" else attempted,
+        )
+
+    pool = proposals()
+    if priority == "forest":
+        from .priority import rank
+
+        pool = iter(rank(model, hints, reference, candidate, list(pool))[:budget])
+    for index, data in pool:
+        attempted += 1
+        fingerprint = str(data)
+        if fingerprint in seen:
+            duplicates += 1
+            continue
+        seen.add(fingerprint)
         kind = check(data)
         if kind == "invalid":
+            invalid += 1
             continue
         tested += 1
         if kind != "match":
             result = (
-                minimize(data, check)
+                reduce_case(
+                    dict(
+                        ddl=ddl,
+                        reference=reference,
+                        candidate=candidate,
+                        data=data,
+                        ordered=ordered,
+                        tolerance=tolerance,
+                    ),
+                    reduce_budget,
+                    simplify,
+                )
                 if shrink and kind != "incompatible"
                 else dict(data=data, category=kind)
             )
             return dict(
-                **result,
+                **{k: v for k, v in result.items() if k != "outcome"},
                 **{
                     "outcome": compare(
                         ddl, result["data"], reference, candidate, ordered, tolerance
                     )
                 },
+                diagnostics=diagnostics(),
                 seed=seed,
                 case=index,
                 tested=tested,
@@ -113,6 +172,7 @@ def search(
     return dict(
         category="match" if tested else "inconclusive",
         tested=tested,
+        diagnostics=diagnostics(),
         seed=seed,
         message="No differences found in the tested cases."
         if tested

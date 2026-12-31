@@ -15,6 +15,10 @@ def printable(value):
     return str(value)
 
 
+class InvalidInput(ValueError):
+    """The engine rejected the proposed data before either query ran."""
+
+
 def execute(ddl: str, data: dict, queries: list[str], timeout: float = 2) -> list:
     model = schema(ddl)
     for query in queries:
@@ -41,10 +45,19 @@ def execute(ddl: str, data: dict, queries: list[str], timeout: float = 2) -> lis
                 for row in data[table]:
                     if set(row) != set(names):
                         raise ValueError(f"Column mismatch for {table}")
-                    db.execute(
-                        f'INSERT INTO "{table}" VALUES ({",".join("?" for _ in names)})',
-                        [row[k] for k in names],
-                    )
+                    try:
+                        db.execute(
+                            f'INSERT INTO "{table}" VALUES ({",".join("?" for _ in names)})',
+                            [row[k] for k in names],
+                        )
+                    except (
+                        duckdb.ConstraintException,
+                        duckdb.ConversionException,
+                        duckdb.OutOfRangeException,
+                    ) as exc:
+                        raise InvalidInput(
+                            f"Invalid fixture for {table}: {str(exc)[:160]}"
+                        ) from exc
             outputs = []
             for query in queries:
                 db.execute(

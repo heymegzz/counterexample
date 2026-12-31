@@ -4,10 +4,10 @@ from pathlib import Path
 
 from catalog import catalog
 from counterexample.analysis import analyze
-from counterexample.generate import generate
 from counterexample.reduce import minimize
 from counterexample.schema import schema
 from counterexample.search import compare
+from frozen_v1 import generate
 
 
 def trial(c, seed):

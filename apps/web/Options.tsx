@@ -1,3 +1,4 @@
+import GeneratorSettings from './GeneratorSettings'
 import { modes, type Config } from '../../packages/browser-engine/types'
 export function Options({ c, change }: { c: Config; change: (v: Partial<Config>) => void }) {
   const inv = c.mode === 'Invariant',
@@ -117,6 +118,7 @@ export function Options({ c, change }: { c: Config; change: (v: Partial<Config>)
         />{' '}
         Simplify values
       </label>
+      <GeneratorSettings c={c} change={change} />
       {c.data && (
         <div className="note">
           Start with supplied fixture
