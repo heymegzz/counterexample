@@ -1,13 +1,11 @@
 from decimal import Decimal
 from time import perf_counter
 
-import duckdb
-
 from .compare import diff
-from .execute import execute
+from .execute import InvalidInput, execute
 from .generate import generate
 from .plan import bindings
-from .reduce import minimize
+from .reduce import reduce_case
 from .schema import schema
 
 
@@ -68,6 +66,7 @@ def search(
     rules=None,
     priority="deterministic",
     reduce_budget=64,
+    simplify=False,
 ):
     if priority not in ("deterministic", "forest") or not 1 <= reduce_budget <= 100:
         raise ValueError("Invalid priority or minimization budget")
@@ -92,7 +91,7 @@ def search(
                         return "null-left" if a[0] is None else "null-right"
                     return "increase" if a[0] < b[0] else "decrease"
             return out["category"]
-        except (duckdb.ConstraintException, duckdb.ConversionException):
+        except InvalidInput:
             return "invalid"
 
     def proposals():
@@ -142,12 +141,23 @@ def search(
         tested += 1
         if kind != "match":
             result = (
-                minimize(data, check, reduce_budget)
+                reduce_case(
+                    dict(
+                        ddl=ddl,
+                        reference=reference,
+                        candidate=candidate,
+                        data=data,
+                        ordered=ordered,
+                        tolerance=tolerance,
+                    ),
+                    reduce_budget,
+                    simplify,
+                )
                 if shrink and kind != "incompatible"
                 else dict(data=data, category=kind)
             )
             return dict(
-                **result,
+                **{k: v for k, v in result.items() if k != "outcome"},
                 **{
                     "outcome": compare(
                         ddl, result["data"], reference, candidate, ordered, tolerance

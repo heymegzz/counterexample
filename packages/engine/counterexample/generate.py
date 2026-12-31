@@ -212,6 +212,14 @@ def generate(
             if case < 10
             else pick(rows + 1)
         )
+        # A parent shared by every child isolates fanout from missing-parent effects.
+        if (
+            case == 2
+            and len(model) == 2
+            and not t["refs"]
+            and any(any(ref[1] == table for ref in x["refs"]) for x in model.values())
+        ):
+            count = 1
         if (
             case == 5
             and not t["refs"]

@@ -6,9 +6,10 @@ import duckdb
 from sqlglot.errors import SqlglotError
 
 from .artifacts import read_fixture, render, replay, serialize
+from .execute import InvalidInput
 from .generate import generate
 from .plan import bindings
-from .reduce import minimize
+from .reduce import reduce_case
 from .schema import schema
 from .search import compare, search
 
@@ -60,18 +61,11 @@ def perform(args):
                     **{**case, "data": data, "seed": args.seed, "case": i},
                     category="generated",
                 )
-            except (duckdb.ConstraintException, duckdb.ConversionException):
+            except InvalidInput:
                 continue
         raise ValueError("No valid fixtures")
     if args.action == "minimize":
-
-        def evaluate(data):
-            try:
-                return replay(dict(case, data=data))["category"]
-            except duckdb.ConstraintException:
-                return "invalid"
-
-        result = minimize(case["data"], evaluate, args.budget)
+        result = reduce_case(case, args.budget, args.simplify)
         return {**case, **result}
     return dict(
         ddl=ddl,
@@ -89,6 +83,7 @@ def perform(args):
             args.ordered or case.get("ordered", False),
             args.tolerance,
             **sampling,
+            simplify=args.simplify,
             priority=args.priority or case.get("priority", "deterministic"),
         ),
     )
@@ -111,6 +106,7 @@ def main():
         parser.add_argument("--" + name, type=int, default=default)
     parser.add_argument("--priority", choices=["deterministic", "forest"], default=None)
     parser.add_argument("--profile", choices=["realistic", "edge"], default=None)
+    parser.add_argument("--simplify", action="store_true")
     parser.add_argument("--ordered", action="store_true")
     parser.add_argument("--tolerance", default=None)
     parser.add_argument("--format", choices=["json", "sql", "pytest"], default="json")

@@ -172,6 +172,13 @@ export function plan(model: Table[], hints: Targets, job: Config) {
           job.rows,
           job.rows,
         ][n] ?? draw(job.rows + 1)
+      if (
+        n === 2 &&
+        model.length === 2 &&
+        !t.refs.length &&
+        model.some((a) => a.refs.some((r) => r.parent === t.id))
+      )
+        count = 1
       if (n === 5 && !t.refs.length && model.some((a) => a.refs.some((r) => r.parent === t.id)))
         count = 0
       if (n === 6 && t.refs.length) count = 0

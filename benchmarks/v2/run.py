@@ -9,6 +9,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import duckdb
+from counterexample.execute import InvalidInput
 from counterexample.generate import generate
 from counterexample.plan import bindings, observations
 from counterexample.priority import features, query_features
@@ -54,7 +55,7 @@ def trial(item):
                 key = compare(ddl, data, a, b)["category"]
             except duckdb.OutOfRangeException:
                 key = "execution-error"
-            except (duckdb.ConstraintException, duckdb.ConversionException):
+            except InvalidInput:
                 key = "invalid"
             cost = tick(clock)
         if key == "incompatible":
@@ -70,7 +71,7 @@ def trial(item):
         def check(d):
             try:
                 return compare(ddl, d, a, b)["category"]
-            except (duckdb.ConstraintException, duckdb.OutOfRangeException):
+            except (InvalidInput, duckdb.OutOfRangeException):
                 return "invalid"
 
         result = minimize(data, check, 12)
