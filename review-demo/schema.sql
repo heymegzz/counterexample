@@ -1,0 +1,6 @@
+CREATE TABLE orders (id INT PRIMARY KEY, amount INTEGER NOT NULL);
+CREATE TABLE payments (
+    id INTEGER PRIMARY KEY,
+    order_id INT NOT NULL REFERENCES orders(id),
+    amount INTEGER NOT NULL
+);

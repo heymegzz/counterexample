@@ -90,8 +90,12 @@ def perform(args):
 
 
 def main():
+    if sys.argv[1:2] == ["review"]:
+        from .review import main as check_changes
+
+        return check_changes(sys.argv[2:])
     parser = argparse.ArgumentParser(
-        description="Search for relational witnesses in trusted local files"
+        description="Search trusted local files. Use counterexample review --help for Git checks."
     )
     parser.add_argument(
         "action", choices="compare generate minimize benchmark export replay".split()
