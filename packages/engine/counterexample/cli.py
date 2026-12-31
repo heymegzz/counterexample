@@ -33,6 +33,11 @@ def perform(args):
     for k in ("ddl", "reference", "candidate"):
         if getattr(args, k):
             case[k] = file(getattr(args, k))
+    sampling = dict(
+        profile=args.profile or case.get("profile", "edge"),
+        domains=case.get("domains"),
+        rules=case.get("rules"),
+    )
     if args.tolerance is None:
         args.tolerance = str(case.get("tolerance") or 0)
     if args.action == "export":
@@ -48,7 +53,7 @@ def perform(args):
         model = schema(ddl)
         hints = bindings(model, a, b)
         for i in range(args.offset, args.offset + args.budget):
-            data = generate(model, hints, args.seed, i, args.rows)
+            data = generate(model, hints, args.seed, i, args.rows, **sampling)
             try:
                 compare(ddl, data, a, b)
                 return dict(
@@ -83,6 +88,8 @@ def perform(args):
             args.rows,
             args.ordered or case.get("ordered", False),
             args.tolerance,
+            **sampling,
+            priority=args.priority or case.get("priority", "deterministic"),
         ),
     )
 
@@ -102,6 +109,8 @@ def main():
     parser.add_argument("--candidate")
     for name, default in dict(seed=42, budget=16, rows=4, offset=0).items():
         parser.add_argument("--" + name, type=int, default=default)
+    parser.add_argument("--priority", choices=["deterministic", "forest"], default=None)
+    parser.add_argument("--profile", choices=["realistic", "edge"], default=None)
     parser.add_argument("--ordered", action="store_true")
     parser.add_argument("--tolerance", default=None)
     parser.add_argument("--format", choices=["json", "sql", "pytest"], default="json")

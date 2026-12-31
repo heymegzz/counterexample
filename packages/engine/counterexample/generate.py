@@ -4,6 +4,7 @@ from decimal import Decimal, InvalidOperation
 
 from hypothesis import strategies as st
 
+from .contracts import apply_contracts
 from .plan import predicate
 from .precision import precise
 
@@ -167,6 +168,7 @@ def generate(
     *,
     profile="edge",
     domains=None,
+    rules=None,
 ) -> dict:
     if not 1 <= rows <= 24 or profile not in ("edge", "realistic"):
         raise ValueError("Use 1–24 rows and the realistic or edge profile")
@@ -297,7 +299,7 @@ def generate(
                     dest.append(row)
                     break
                 break
-    return data
+    return apply_contracts(data, model, rules) if rules is not None else data
 
 
 @st.composite
