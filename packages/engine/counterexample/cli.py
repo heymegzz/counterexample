@@ -5,9 +5,9 @@ from pathlib import Path
 import duckdb
 from sqlglot.errors import SqlglotError
 
-from .analysis import analyze
 from .artifacts import read_fixture, render, replay, serialize
 from .generate import generate
+from .plan import bindings
 from .reduce import minimize
 from .schema import schema
 from .search import compare, search
@@ -45,8 +45,8 @@ def perform(args):
     ddl = case["ddl"]
     a, b = case.get("reference", "SELECT 1"), case.get("candidate", "SELECT 1")
     if args.action == "generate":
-        hints = analyze(a)["literals"] + analyze(b)["literals"]
         model = schema(ddl)
+        hints = bindings(model, a, b)
         for i in range(args.offset, args.offset + args.budget):
             data = generate(model, hints, args.seed, i, args.rows)
             try:

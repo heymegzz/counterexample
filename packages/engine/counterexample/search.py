@@ -3,10 +3,10 @@ from time import perf_counter
 
 import duckdb
 
-from .analysis import analyze
 from .compare import diff
 from .execute import execute
 from .generate import generate
+from .plan import bindings
 from .reduce import minimize
 from .schema import schema
 
@@ -66,7 +66,7 @@ def search(
     if not 1 <= budget <= 100:
         raise ValueError("Budget must be 1–100")
     model = schema(ddl)
-    hints = analyze(reference)["literals"] + analyze(candidate)["literals"]
+    hints = bindings(model, reference, candidate)
     start = perf_counter()
     tested = 0
 
