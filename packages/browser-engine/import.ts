@@ -49,6 +49,11 @@ export function fixture(body: string, base: Config): Config {
       if (!Number.isSafeInteger(raw[k])) throw Error('Expected an integer for ' + k)
       c[k] = raw[k]
     }
+  if (raw.profile != null) {
+    if (!['edge', 'realistic'].includes(raw.profile)) throw Error('Unknown generation profile')
+    c.profile = raw.profile
+  }
+  for (const k of ['domains', 'rules', 'probes'] as const) if (raw[k] != null) c[k] = raw[k]
   const model = tables(c.ddl)
   inserts(model, raw.data)
   return c

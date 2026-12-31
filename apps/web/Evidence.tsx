@@ -97,7 +97,8 @@ export function Evidence({ r, c }: { r: Report; c: Config }) {
           {r.outcome}
         </h3>
         <small>
-          {r.tested} tested · {r.skipped} skipped · {r.ms} ms · seed {c.seed}
+          {r.proposed ?? r.tested + r.skipped} proposed · {r.tested} tested · {r.skipped} rejected ·{' '}
+          {r.duplicates || 0} repeats · {r.ms} ms · seed {c.seed}
         </small>
       </div>
       <div className="tabs">
@@ -107,6 +108,19 @@ export function Evidence({ r, c }: { r: Report; c: Config }) {
           </button>
         ))}
       </div>
+      <details className="ledger-note">
+        <summary>Execution details · {r.startupMs ?? 0} ms startup</summary>
+        <p>
+          {r.tested} valid fixtures ran. {r.skipped} assignments were rejected by constraints or
+          relation preconditions. {r.duplicates ?? 0} proposals repeated a previous input.
+        </p>
+        <p>
+          {r.tested + r.skipped + (r.duplicates || 0) >= c.budget
+            ? 'Test budget consumed.'
+            : r.outcome}{' '}
+          {r.skipped > r.tested ? 'Inspect checks and narrow the column domains.' : ''}
+        </p>
+      </details>
       {s && (
         <>
           {tab === 'Difference' && (
@@ -138,6 +152,16 @@ export function Evidence({ r, c }: { r: Report; c: Config }) {
                   marked={s.extra}
                 />
               </div>
+              {r.diagnosis?.observations.length ? (
+                <div className="observation">
+                  <strong>Observed on the selected input</strong>
+                  <ul>
+                    {r.diagnosis.observations.slice(0, 4).map((line, i) => (
+                      <li key={i}>{line}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
               <p>{r.reason || 'Finite samples cannot prove equivalence.'}</p>
             </>
           )}
@@ -157,7 +181,7 @@ export function Evidence({ r, c }: { r: Report; c: Config }) {
               <p>
                 {size(first)} → {size(last!)} rows ·{' '}
                 {Math.round(100 * (1 - size(last!) / Math.max(1, size(first))))}% removed ·{' '}
-                {r.iterations} probes · best observed fixture
+                {r.iterations} probes · {r.reductionMs ?? 0} ms · {r.status || 'Supplied witness'}
               </p>
               <div className="actions">
                 {r.steps.map((step, i) => (
@@ -194,7 +218,30 @@ export function Evidence({ r, c }: { r: Report; c: Config }) {
                 Replay selected step
               </button>{' '}
               <small role="status">{rerun}</small>
-              <Dataset data={s.data} />
+              <p>
+                Probe {index} · {s.change || 'Initial failure'} · {s.signature}
+              </p>
+              <details open className="witness-pair">
+                <summary>Compare original and selected rows</summary>
+                <div className="split">
+                  <div>
+                    <h4>Original · {size(first)} rows</h4>
+                    <Dataset data={first.data} />
+                  </div>
+                  <div>
+                    <h4>Selected · {size(s)} rows</h4>
+                    <Dataset data={s.data} />
+                  </div>
+                </div>
+              </details>
+              <details className="ledger-note">
+                <summary>Probe log · {r.trace?.length || 0} attempted changes</summary>
+                <ol>
+                  {r.trace?.map((v, i) => (
+                    <li key={i}>{v}</li>
+                  ))}
+                </ol>
+              </details>
               <div className="split">
                 <Output title="Reference" value={s.left} marked={s.missing} />
                 <Output title="Candidate" value={s.right} marked={s.extra} />
@@ -213,6 +260,27 @@ export function Evidence({ r, c }: { r: Report; c: Config }) {
       )}
       {tab === 'Analysis' && (
         <>
+          {r.diagnosis && (
+            <>
+              <h4>Verified observations · final step</h4>
+              {r.diagnosis.observations.length ? (
+                <ul>
+                  {r.diagnosis.observations.map((v, i) => (
+                    <li key={i}>{v}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p>Root cause unresolved. Inspect the two result sets.</p>
+              )}
+              {r.diagnosis.assumptions.map((v, i) => (
+                <p key={i}>Hypothesis · {v}</p>
+              ))}
+              <h4>Relevant expressions</h4>
+              {r.diagnosis.expressions.map((expr, i) => (
+                <pre key={i}>{expr}</pre>
+              ))}
+            </>
+          )}
           <p>Literal targets · {r.hints.join(', ') || 'none'}</p>
           {r.analysis.map((v, i) => (
             <pre key={i}>{v}</pre>

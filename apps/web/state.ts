@@ -39,6 +39,7 @@ export function useRun() {
   const [result, set] = useState<Report>()
   const [busy, loading] = useState(false)
   const [error, fail] = useState('')
+  const [progress, update] = useState('')
   const job = useRef<ReturnType<typeof start> | undefined>(undefined)
   function reset() {
     job.current?.cancel()
@@ -57,7 +58,10 @@ export function useRun() {
   )
   async function run(config: Config, replay = false, remember = false) {
     reset()
-    const current = start(config, replay)
+    update('Starting local DuckDB…')
+    const current = start(config, replay, (s) => {
+      if (current === job.current) update(s)
+    })
     job.current = current
     loading(true)
     try {
@@ -76,5 +80,5 @@ export function useRun() {
       if (current === job.current) loading(false)
     }
   }
-  return { run, result, busy, error, reset, cancel: () => job.current?.cancel() }
+  return { run, result, busy, error, reset, progress, cancel: () => job.current?.cancel() }
 }
