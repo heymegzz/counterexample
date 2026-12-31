@@ -105,7 +105,7 @@ export function tables(ddl: string) {
       if (c.kind !== 'column' || !('name' in c.dataType) || c.dataType.schema)
         throw Error('Use ordinary columns')
       const col = name(c.name.name),
-        kind = c.dataType.name.toUpperCase()
+        kind = c.dataType.name.toUpperCase().replace(/^INT$/, 'INTEGER')
       if (
         !/^(INT|INTEGER|BIGINT|DECIMAL|VARCHAR|DATE|TIMESTAMP|BOOLEAN)$/.test(kind) ||
         t.columns.some((a) => a.id === col) ||
