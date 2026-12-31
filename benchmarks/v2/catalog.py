@@ -115,8 +115,8 @@ def operators():
     join = base + " LEFT JOIN {c} b ON {on}"
     inner = join.replace("LEFT JOIN", "INNER JOIN")
 
-    def pair(f, why, l, r):
-        return f, why, "SELECT " + l, "SELECT " + r
+    def pair(f, why, good_sql, r):
+        return f, why, "SELECT " + good_sql, "SELECT " + r
 
     for m, cl in product(measures, contexts):
         for good, bad in [
@@ -315,10 +315,10 @@ def proposals():
     pool = list(operators())
     random.Random(8019).shuffle(pool)
     schemas = [layout(i, d) for i, d in enumerate(DOMAINS)]
-    for n, (family, operator, l, r) in enumerate(pool):
+    for n, (family, operator, good_sql, r) in enumerate(pool):
         i = n % len(schemas)
         ddl, m = schemas[i]
-        a = l.format(**m)
+        a = good_sql.format(**m)
         b = r.format(**m)
         names = {}
         canonical = form(a, names) + "|" + form(b, names)

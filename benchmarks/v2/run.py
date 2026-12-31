@@ -98,12 +98,14 @@ def trial(item):
             clock = time.perf_counter()
             try:
                 key = compare(ddl, data, a, b)["category"]
+            except duckdb.OutOfRangeException:
+                key = "execution-error"
             except (duckdb.ConstraintException, duckdb.ConversionException):
                 key = "invalid"
             cost = tick(clock)
         if key == "incompatible":
             raise ValueError("Incompatible outputs")
-        hit = key not in ("match", "duplicate", "invalid")
+        hit = key not in ("match", "duplicate", "invalid", "execution-error")
         trials.append([inputs, hit, gen, cost, key, digest])
         if hit and first is None:
             first = (data, len(trials), tick(start))
@@ -114,7 +116,7 @@ def trial(item):
         def check(d):
             try:
                 return compare(ddl, d, a, b)["category"]
-            except duckdb.ConstraintException:
+            except (duckdb.ConstraintException, duckdb.OutOfRangeException):
                 return "invalid"
 
         result = minimize(data, check, 12)

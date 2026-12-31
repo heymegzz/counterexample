@@ -1,0 +1,1884 @@
+{
+  "slug": "bench-v2",
+  "engine": "0.2.0",
+  "cases": 574,
+  "controls": 115,
+  "seeds": [
+    42,
+    97
+  ],
+  "budgets": [
+    1,
+    2,
+    4,
+    8,
+    14
+  ],
+  "schemas": 20,
+  "distinct": 505,
+  "detected": 968,
+  "runs": 1148,
+  "interval": [
+    85.06,
+    90.39
+  ],
+  "falsePositives": 0,
+  "observations": {
+    "match": 15040,
+    "changed": 3611,
+    "duplicate": 519,
+    "extra": 102,
+    "execution-error": 20
+  },
+  "first": {
+    "median": 50.231,
+    "p95": 156.105
+  },
+  "total": {
+    "median": 315.611,
+    "p95": 527.194
+  },
+  "probe": {
+    "median": 14.101,
+    "p95": 23.459
+  },
+  "shrink": {
+    "median": 107.925,
+    "p95": 209.17
+  },
+  "datasets": 4.01,
+  "reduction": 81.791,
+  "counts": {
+    "family": {
+      "aggregation": {
+        "hits": 97,
+        "runs": 160,
+        "depth": 5.124,
+        "ms": {
+          "median": 61.439,
+          "p95": 157.409
+        }
+      },
+      "composite": {
+        "hits": 90,
+        "runs": 124,
+        "depth": 5.067,
+        "ms": {
+          "median": 56.802,
+          "p95": 180.687
+        }
+      },
+      "control": {
+        "hits": 0,
+        "runs": 230,
+        "depth": null,
+        "ms": null
+      },
+      "group": {
+        "hits": 104,
+        "runs": 110,
+        "depth": 5.962,
+        "ms": {
+          "median": 78.047,
+          "p95": 188.552
+        }
+      },
+      "join": {
+        "hits": 186,
+        "runs": 188,
+        "depth": 3.022,
+        "ms": {
+          "median": 46.739,
+          "p95": 73.475
+        }
+      },
+      "nested": {
+        "hits": 107,
+        "runs": 120,
+        "depth": 3.579,
+        "ms": {
+          "median": 47.335,
+          "p95": 162.064
+        }
+      },
+      "null": {
+        "hits": 84,
+        "runs": 124,
+        "depth": 3.714,
+        "ms": {
+          "median": 57.445,
+          "p95": 115.272
+        }
+      },
+      "numeric": {
+        "hits": 65,
+        "runs": 70,
+        "depth": 3.154,
+        "ms": {
+          "median": 41.684,
+          "p95": 70.589
+        }
+      },
+      "predicate": {
+        "hits": 133,
+        "runs": 140,
+        "depth": 3.406,
+        "ms": {
+          "median": 42.34,
+          "p95": 142.636
+        }
+      },
+      "temporal": {
+        "hits": 102,
+        "runs": 112,
+        "depth": 3.863,
+        "ms": {
+          "median": 43.265,
+          "p95": 125.223
+        }
+      }
+    },
+    "domain": {
+      "activity": {
+        "hits": 45,
+        "runs": 68,
+        "depth": 4.467,
+        "ms": {
+          "median": 61.02,
+          "p95": 149.69
+        }
+      },
+      "analytics": {
+        "hits": 44,
+        "runs": 72,
+        "depth": 3.591,
+        "ms": {
+          "median": 49.81,
+          "p95": 109.41
+        }
+      },
+      "booking": {
+        "hits": 43,
+        "runs": 72,
+        "depth": 3.837,
+        "ms": {
+          "median": 46.607,
+          "p95": 150.986
+        }
+      },
+      "campus": {
+        "hits": 43,
+        "runs": 60,
+        "depth": 3.884,
+        "ms": {
+          "median": 53.168,
+          "p95": 155.785
+        }
+      },
+      "cart": {
+        "hits": 55,
+        "runs": 74,
+        "depth": 4.236,
+        "ms": {
+          "median": 44.968,
+          "p95": 159.667
+        }
+      },
+      "checkout": {
+        "hits": 51,
+        "runs": 70,
+        "depth": 4.294,
+        "ms": {
+          "median": 64.85,
+          "p95": 165.755
+        }
+      },
+      "clinical": {
+        "hits": 53,
+        "runs": 76,
+        "depth": 4.208,
+        "ms": {
+          "median": 52.635,
+          "p95": 150.932
+        }
+      },
+      "dispatch": {
+        "hits": 44,
+        "runs": 60,
+        "depth": 4.227,
+        "ms": {
+          "median": 47.276,
+          "p95": 185.877
+        }
+      },
+      "energy": {
+        "hits": 48,
+        "runs": 60,
+        "depth": 3.833,
+        "ms": {
+          "median": 50.105,
+          "p95": 140.063
+        }
+      },
+      "hiring": {
+        "hits": 58,
+        "runs": 82,
+        "depth": 3.931,
+        "ms": {
+          "median": 46.029,
+          "p95": 155.703
+        }
+      },
+      "learning": {
+        "hits": 54,
+        "runs": 70,
+        "depth": 3.704,
+        "ms": {
+          "median": 47.093,
+          "p95": 129.671
+        }
+      },
+      "ledger": {
+        "hits": 50,
+        "runs": 76,
+        "depth": 3.84,
+        "ms": {
+          "median": 45.455,
+          "p95": 163.278
+        }
+      },
+      "payroll": {
+        "hits": 50,
+        "runs": 62,
+        "depth": 3.88,
+        "ms": {
+          "median": 50.699,
+          "p95": 146.129
+        }
+      },
+      "refunds": {
+        "hits": 44,
+        "runs": 62,
+        "depth": 4.091,
+        "ms": {
+          "median": 55.289,
+          "p95": 150.673
+        }
+      },
+      "security": {
+        "hits": 49,
+        "runs": 66,
+        "depth": 3.98,
+        "ms": {
+          "median": 45.567,
+          "p95": 164.309
+        }
+      },
+      "stock": {
+        "hits": 30,
+        "runs": 60,
+        "depth": 4.067,
+        "ms": {
+          "median": 53.549,
+          "p95": 131.932
+        }
+      },
+      "subscription": {
+        "hits": 47,
+        "runs": 76,
+        "depth": 4.532,
+        "ms": {
+          "median": 65.279,
+          "p95": 129.746
+        }
+      },
+      "support": {
+        "hits": 54,
+        "runs": 62,
+        "depth": 3.926,
+        "ms": {
+          "median": 50.731,
+          "p95": 95.921
+        }
+      },
+      "transit": {
+        "hits": 62,
+        "runs": 76,
+        "depth": 3.742,
+        "ms": {
+          "median": 46.056,
+          "p95": 107.106
+        }
+      },
+      "variants": {
+        "hits": 44,
+        "runs": 74,
+        "depth": 4.045,
+        "ms": {
+          "median": 57.432,
+          "p95": 127.765
+        }
+      }
+    }
+  },
+  "missed": [
+    {
+      "id": "composite-09e082501ee451d4",
+      "family": "composite",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "numeric-db2a8824f17c1dd3",
+      "family": "numeric",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "null-64435adf764bf21f",
+      "family": "null",
+      "domain": "hiring",
+      "seed": 42
+    },
+    {
+      "id": "null-64435adf764bf21f",
+      "family": "null",
+      "domain": "hiring",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-ec970020cb8998c2",
+      "family": "aggregation",
+      "domain": "variants",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-b3abc77f10d6ace0",
+      "family": "aggregation",
+      "domain": "refunds",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-b3abc77f10d6ace0",
+      "family": "aggregation",
+      "domain": "refunds",
+      "seed": 42
+    },
+    {
+      "id": "numeric-c83ffb426812a081",
+      "family": "numeric",
+      "domain": "subscription",
+      "seed": 42
+    },
+    {
+      "id": "numeric-c83ffb426812a081",
+      "family": "numeric",
+      "domain": "subscription",
+      "seed": 42
+    },
+    {
+      "id": "nested-3e6f5a3c041bf7d6",
+      "family": "nested",
+      "domain": "dispatch",
+      "seed": 42
+    },
+    {
+      "id": "nested-3e6f5a3c041bf7d6",
+      "family": "nested",
+      "domain": "dispatch",
+      "seed": 42
+    },
+    {
+      "id": "composite-63c5de39f570e246",
+      "family": "composite",
+      "domain": "stock",
+      "seed": 42
+    },
+    {
+      "id": "temporal-bfc8f8e90ef9c86d",
+      "family": "temporal",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "composite-224490c0d82abd91",
+      "family": "composite",
+      "domain": "refunds",
+      "seed": 42
+    },
+    {
+      "id": "composite-b8ec69d0fc548566",
+      "family": "composite",
+      "domain": "campus",
+      "seed": 42
+    },
+    {
+      "id": "nested-829f2e17807ea76b",
+      "family": "nested",
+      "domain": "subscription",
+      "seed": 42
+    },
+    {
+      "id": "nested-829f2e17807ea76b",
+      "family": "nested",
+      "domain": "subscription",
+      "seed": 42
+    },
+    {
+      "id": "composite-a1ae483ba66f6c00",
+      "family": "composite",
+      "domain": "analytics",
+      "seed": 42
+    },
+    {
+      "id": "composite-a1ae483ba66f6c00",
+      "family": "composite",
+      "domain": "analytics",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-540a97171e69702a",
+      "family": "aggregation",
+      "domain": "cart",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-5069e684f0dc90dd",
+      "family": "aggregation",
+      "domain": "clinical",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-5069e684f0dc90dd",
+      "family": "aggregation",
+      "domain": "clinical",
+      "seed": 42
+    },
+    {
+      "id": "nested-ee6f60d980804628",
+      "family": "nested",
+      "domain": "subscription",
+      "seed": 42
+    },
+    {
+      "id": "null-3926eb536886c032",
+      "family": "null",
+      "domain": "hiring",
+      "seed": 42
+    },
+    {
+      "id": "null-3926eb536886c032",
+      "family": "null",
+      "domain": "hiring",
+      "seed": 42
+    },
+    {
+      "id": "composite-c477749430dcc111",
+      "family": "composite",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "composite-c477749430dcc111",
+      "family": "composite",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "group-9ea80aa8d41d2d72",
+      "family": "group",
+      "domain": "dispatch",
+      "seed": 42
+    },
+    {
+      "id": "group-9ea80aa8d41d2d72",
+      "family": "group",
+      "domain": "dispatch",
+      "seed": 42
+    },
+    {
+      "id": "composite-5584c9588ecbc6cc",
+      "family": "composite",
+      "domain": "booking",
+      "seed": 42
+    },
+    {
+      "id": "nested-fa6389bdbd9141b6",
+      "family": "nested",
+      "domain": "security",
+      "seed": 42
+    },
+    {
+      "id": "null-9ca4dcc17eb20248",
+      "family": "null",
+      "domain": "energy",
+      "seed": 42
+    },
+    {
+      "id": "null-9ca4dcc17eb20248",
+      "family": "null",
+      "domain": "energy",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-8f79fbcad6556ab7",
+      "family": "aggregation",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-8f79fbcad6556ab7",
+      "family": "aggregation",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "nested-4932fc8341211442",
+      "family": "nested",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "nested-4932fc8341211442",
+      "family": "nested",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-1a3b6227eef47761",
+      "family": "aggregation",
+      "domain": "booking",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-1a3b6227eef47761",
+      "family": "aggregation",
+      "domain": "booking",
+      "seed": 42
+    },
+    {
+      "id": "composite-317c8c2d01a22050",
+      "family": "composite",
+      "domain": "cart",
+      "seed": 42
+    },
+    {
+      "id": "composite-317c8c2d01a22050",
+      "family": "composite",
+      "domain": "cart",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-0c5af46f0090fab6",
+      "family": "aggregation",
+      "domain": "learning",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-0c5af46f0090fab6",
+      "family": "aggregation",
+      "domain": "learning",
+      "seed": 42
+    },
+    {
+      "id": "numeric-d79d71f396ef26d7",
+      "family": "numeric",
+      "domain": "analytics",
+      "seed": 42
+    },
+    {
+      "id": "numeric-d79d71f396ef26d7",
+      "family": "numeric",
+      "domain": "analytics",
+      "seed": 42
+    },
+    {
+      "id": "null-3bd4d41ace9f419a",
+      "family": "null",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "null-3bd4d41ace9f419a",
+      "family": "null",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-9413c24bb44b029e",
+      "family": "aggregation",
+      "domain": "dispatch",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-9413c24bb44b029e",
+      "family": "aggregation",
+      "domain": "dispatch",
+      "seed": 42
+    },
+    {
+      "id": "null-dc0fb77dce79d97a",
+      "family": "null",
+      "domain": "variants",
+      "seed": 42
+    },
+    {
+      "id": "null-dc0fb77dce79d97a",
+      "family": "null",
+      "domain": "variants",
+      "seed": 42
+    },
+    {
+      "id": "null-852f9536e0c47cdd",
+      "family": "null",
+      "domain": "transit",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-32fa4dfa6884b071",
+      "family": "aggregation",
+      "domain": "stock",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-32fa4dfa6884b071",
+      "family": "aggregation",
+      "domain": "stock",
+      "seed": 42
+    },
+    {
+      "id": "predicate-010e62a95459ca5a",
+      "family": "predicate",
+      "domain": "security",
+      "seed": 42
+    },
+    {
+      "id": "predicate-ac8fd9c77c9cbec0",
+      "family": "predicate",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-72a7098d85805d6d",
+      "family": "aggregation",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-72a7098d85805d6d",
+      "family": "aggregation",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "predicate-d7c8a1c5b8c5ede9",
+      "family": "predicate",
+      "domain": "learning",
+      "seed": 42
+    },
+    {
+      "id": "predicate-d7c8a1c5b8c5ede9",
+      "family": "predicate",
+      "domain": "learning",
+      "seed": 42
+    },
+    {
+      "id": "composite-d4133e5e3119b1a2",
+      "family": "composite",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "composite-4a7171e857802b86",
+      "family": "composite",
+      "domain": "refunds",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-aa2b69eb70ca0e8c",
+      "family": "aggregation",
+      "domain": "hiring",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-aa2b69eb70ca0e8c",
+      "family": "aggregation",
+      "domain": "hiring",
+      "seed": 42
+    },
+    {
+      "id": "composite-1549dd67ef224804",
+      "family": "composite",
+      "domain": "security",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-c431d53d1abe044a",
+      "family": "aggregation",
+      "domain": "cart",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-c431d53d1abe044a",
+      "family": "aggregation",
+      "domain": "cart",
+      "seed": 42
+    },
+    {
+      "id": "composite-ecc43b38b0ef131b",
+      "family": "composite",
+      "domain": "variants",
+      "seed": 42
+    },
+    {
+      "id": "composite-ecc43b38b0ef131b",
+      "family": "composite",
+      "domain": "variants",
+      "seed": 42
+    },
+    {
+      "id": "composite-0733e23da4d74876",
+      "family": "composite",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-0d0ae5ff66547977",
+      "family": "aggregation",
+      "domain": "refunds",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-0d0ae5ff66547977",
+      "family": "aggregation",
+      "domain": "refunds",
+      "seed": 42
+    },
+    {
+      "id": "nested-5aef6a7893366473",
+      "family": "nested",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "nested-5aef6a7893366473",
+      "family": "nested",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-edfdb9ac04079e89",
+      "family": "aggregation",
+      "domain": "booking",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-19c2179339bce54a",
+      "family": "aggregation",
+      "domain": "stock",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-19c2179339bce54a",
+      "family": "aggregation",
+      "domain": "stock",
+      "seed": 42
+    },
+    {
+      "id": "predicate-1d75386e10414bfb",
+      "family": "predicate",
+      "domain": "hiring",
+      "seed": 42
+    },
+    {
+      "id": "null-71e7db190eed2bf7",
+      "family": "null",
+      "domain": "transit",
+      "seed": 42
+    },
+    {
+      "id": "null-71e7db190eed2bf7",
+      "family": "null",
+      "domain": "transit",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-a5af9ef9c2df02c8",
+      "family": "aggregation",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-a5af9ef9c2df02c8",
+      "family": "aggregation",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "nested-41691c9346a4259d",
+      "family": "nested",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-17faaabf1c0ec36c",
+      "family": "aggregation",
+      "domain": "security",
+      "seed": 42
+    },
+    {
+      "id": "temporal-dc31570b834df743",
+      "family": "temporal",
+      "domain": "cart",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-30400f71a99c7f10",
+      "family": "aggregation",
+      "domain": "learning",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-30400f71a99c7f10",
+      "family": "aggregation",
+      "domain": "learning",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-fb1b651b07437c74",
+      "family": "aggregation",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-fb1b651b07437c74",
+      "family": "aggregation",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "predicate-c83d2ba24d544590",
+      "family": "predicate",
+      "domain": "booking",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-e22f1ddbcbad4878",
+      "family": "aggregation",
+      "domain": "support",
+      "seed": 42
+    },
+    {
+      "id": "null-ea51072d595ffd45",
+      "family": "null",
+      "domain": "booking",
+      "seed": 42
+    },
+    {
+      "id": "null-ea51072d595ffd45",
+      "family": "null",
+      "domain": "booking",
+      "seed": 42
+    },
+    {
+      "id": "composite-d4d4d00f9f91c15b",
+      "family": "composite",
+      "domain": "payroll",
+      "seed": 42
+    },
+    {
+      "id": "nested-ca6c13018bf68c26",
+      "family": "nested",
+      "domain": "refunds",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-b41ba4caf283e46f",
+      "family": "aggregation",
+      "domain": "dispatch",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-b41ba4caf283e46f",
+      "family": "aggregation",
+      "domain": "dispatch",
+      "seed": 42
+    },
+    {
+      "id": "predicate-8df77ee8f8e42ee5",
+      "family": "predicate",
+      "domain": "stock",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-79f40b61f7012216",
+      "family": "aggregation",
+      "domain": "analytics",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-79f40b61f7012216",
+      "family": "aggregation",
+      "domain": "analytics",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-85adc2c37313e88e",
+      "family": "aggregation",
+      "domain": "clinical",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-85adc2c37313e88e",
+      "family": "aggregation",
+      "domain": "clinical",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-0d3ce2a4222ea999",
+      "family": "aggregation",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-0d3ce2a4222ea999",
+      "family": "aggregation",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-d40696293e0aaa94",
+      "family": "aggregation",
+      "domain": "security",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-d40696293e0aaa94",
+      "family": "aggregation",
+      "domain": "security",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-f2154997d63d7dc5",
+      "family": "aggregation",
+      "domain": "stock",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-f2154997d63d7dc5",
+      "family": "aggregation",
+      "domain": "stock",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-a7dd6a283c932c71",
+      "family": "aggregation",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-a7dd6a283c932c71",
+      "family": "aggregation",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "null-73d2ae3ec2b75929",
+      "family": "null",
+      "domain": "learning",
+      "seed": 42
+    },
+    {
+      "id": "group-5a78929b9b88879c",
+      "family": "group",
+      "domain": "analytics",
+      "seed": 42
+    },
+    {
+      "id": "group-5a78929b9b88879c",
+      "family": "group",
+      "domain": "analytics",
+      "seed": 42
+    },
+    {
+      "id": "nested-7e60ca9d1648f188",
+      "family": "nested",
+      "domain": "transit",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-29f159ea3bf1989a",
+      "family": "aggregation",
+      "domain": "support",
+      "seed": 42
+    },
+    {
+      "id": "group-698cb2dc7e870156",
+      "family": "group",
+      "domain": "campus",
+      "seed": 42
+    },
+    {
+      "id": "group-698cb2dc7e870156",
+      "family": "group",
+      "domain": "campus",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-5f7f1024cbad4c72",
+      "family": "aggregation",
+      "domain": "booking",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-5f7f1024cbad4c72",
+      "family": "aggregation",
+      "domain": "booking",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-9f8cca361caf042c",
+      "family": "aggregation",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-9f8cca361caf042c",
+      "family": "aggregation",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-43834d38814add94",
+      "family": "aggregation",
+      "domain": "cart",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-43834d38814add94",
+      "family": "aggregation",
+      "domain": "cart",
+      "seed": 42
+    },
+    {
+      "id": "composite-e7cb88512345ee76",
+      "family": "composite",
+      "domain": "refunds",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-0417d1deef72cc3f",
+      "family": "aggregation",
+      "domain": "campus",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-0417d1deef72cc3f",
+      "family": "aggregation",
+      "domain": "campus",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-5af2a152c49573ee",
+      "family": "aggregation",
+      "domain": "hiring",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-5af2a152c49573ee",
+      "family": "aggregation",
+      "domain": "hiring",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-a03a2e9e82d54f3f",
+      "family": "aggregation",
+      "domain": "clinical",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-50d203244d422820",
+      "family": "aggregation",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "aggregation-50d203244d422820",
+      "family": "aggregation",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "null-00d4689001a77fe6",
+      "family": "null",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "null-00d4689001a77fe6",
+      "family": "null",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "null-7d86b2b81c18cc0e",
+      "family": "null",
+      "domain": "learning",
+      "seed": 42
+    },
+    {
+      "id": "composite-3dc17bc889e18e47",
+      "family": "composite",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "temporal-88fe3b9759561516",
+      "family": "temporal",
+      "domain": "hiring",
+      "seed": 42
+    },
+    {
+      "id": "null-d4a70e657f5311ea",
+      "family": "null",
+      "domain": "variants",
+      "seed": 42
+    },
+    {
+      "id": "null-d4a70e657f5311ea",
+      "family": "null",
+      "domain": "variants",
+      "seed": 42
+    },
+    {
+      "id": "temporal-54256950ee9f737b",
+      "family": "temporal",
+      "domain": "support",
+      "seed": 42
+    },
+    {
+      "id": "temporal-54256950ee9f737b",
+      "family": "temporal",
+      "domain": "support",
+      "seed": 42
+    },
+    {
+      "id": "composite-5d0d67b41fee8d8f",
+      "family": "composite",
+      "domain": "subscription",
+      "seed": 42
+    },
+    {
+      "id": "composite-5d0d67b41fee8d8f",
+      "family": "composite",
+      "domain": "subscription",
+      "seed": 42
+    },
+    {
+      "id": "composite-6e7734660b8ec082",
+      "family": "composite",
+      "domain": "payroll",
+      "seed": 42
+    },
+    {
+      "id": "composite-0ff66fe785591a50",
+      "family": "composite",
+      "domain": "dispatch",
+      "seed": 42
+    },
+    {
+      "id": "composite-0ff66fe785591a50",
+      "family": "composite",
+      "domain": "dispatch",
+      "seed": 42
+    },
+    {
+      "id": "temporal-f4c65574008397a7",
+      "family": "temporal",
+      "domain": "analytics",
+      "seed": 42
+    },
+    {
+      "id": "temporal-f4c65574008397a7",
+      "family": "temporal",
+      "domain": "analytics",
+      "seed": 42
+    },
+    {
+      "id": "temporal-6dce5988e4c4ea44",
+      "family": "temporal",
+      "domain": "variants",
+      "seed": 42
+    },
+    {
+      "id": "composite-e12394c1863e3e67",
+      "family": "composite",
+      "domain": "clinical",
+      "seed": 42
+    },
+    {
+      "id": "composite-e12394c1863e3e67",
+      "family": "composite",
+      "domain": "clinical",
+      "seed": 42
+    },
+    {
+      "id": "composite-74a3b739757d5c2b",
+      "family": "composite",
+      "domain": "clinical",
+      "seed": 42
+    },
+    {
+      "id": "composite-74a3b739757d5c2b",
+      "family": "composite",
+      "domain": "clinical",
+      "seed": 42
+    },
+    {
+      "id": "composite-f563d4f342826b5d",
+      "family": "composite",
+      "domain": "checkout",
+      "seed": 42
+    },
+    {
+      "id": "null-89fbbe845b489946",
+      "family": "null",
+      "domain": "cart",
+      "seed": 42
+    },
+    {
+      "id": "temporal-dc69426876e7a620",
+      "family": "temporal",
+      "domain": "analytics",
+      "seed": 42
+    },
+    {
+      "id": "temporal-dc69426876e7a620",
+      "family": "temporal",
+      "domain": "analytics",
+      "seed": 42
+    },
+    {
+      "id": "null-684ebb7fa48299e0",
+      "family": "null",
+      "domain": "campus",
+      "seed": 42
+    },
+    {
+      "id": "null-684ebb7fa48299e0",
+      "family": "null",
+      "domain": "campus",
+      "seed": 42
+    },
+    {
+      "id": "null-aaefc5a24fd386c2",
+      "family": "null",
+      "domain": "variants",
+      "seed": 42
+    },
+    {
+      "id": "null-aaefc5a24fd386c2",
+      "family": "null",
+      "domain": "variants",
+      "seed": 42
+    },
+    {
+      "id": "composite-92cc773664800381",
+      "family": "composite",
+      "domain": "subscription",
+      "seed": 42
+    },
+    {
+      "id": "composite-92cc773664800381",
+      "family": "composite",
+      "domain": "subscription",
+      "seed": 42
+    },
+    {
+      "id": "null-620abcc6a636807b",
+      "family": "null",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "null-620abcc6a636807b",
+      "family": "null",
+      "domain": "activity",
+      "seed": 42
+    },
+    {
+      "id": "composite-f86f7e19a861cfda",
+      "family": "composite",
+      "domain": "security",
+      "seed": 42
+    },
+    {
+      "id": "composite-88013271719ad8b0",
+      "family": "composite",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "null-2dcbe26dfd1fe1eb",
+      "family": "null",
+      "domain": "hiring",
+      "seed": 42
+    },
+    {
+      "id": "null-2dcbe26dfd1fe1eb",
+      "family": "null",
+      "domain": "hiring",
+      "seed": 42
+    },
+    {
+      "id": "null-8fba82df5dcf10bf",
+      "family": "null",
+      "domain": "clinical",
+      "seed": 42
+    },
+    {
+      "id": "null-8fba82df5dcf10bf",
+      "family": "null",
+      "domain": "clinical",
+      "seed": 42
+    },
+    {
+      "id": "join-38084e6c69ce9441",
+      "family": "join",
+      "domain": "stock",
+      "seed": 42
+    },
+    {
+      "id": "join-38084e6c69ce9441",
+      "family": "join",
+      "domain": "stock",
+      "seed": 42
+    },
+    {
+      "id": "null-6609bab1592db2c4",
+      "family": "null",
+      "domain": "cart",
+      "seed": 42
+    },
+    {
+      "id": "null-6609bab1592db2c4",
+      "family": "null",
+      "domain": "cart",
+      "seed": 42
+    },
+    {
+      "id": "null-980a4a65cf17fbec",
+      "family": "null",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "null-980a4a65cf17fbec",
+      "family": "null",
+      "domain": "ledger",
+      "seed": 42
+    },
+    {
+      "id": "null-57fab06b0d35e93c",
+      "family": "null",
+      "domain": "subscription",
+      "seed": 42
+    },
+    {
+      "id": "null-57fab06b0d35e93c",
+      "family": "null",
+      "domain": "subscription",
+      "seed": 42
+    },
+    {
+      "id": "null-81060b71bfd3b2da",
+      "family": "null",
+      "domain": "energy",
+      "seed": 42
+    },
+    {
+      "id": "null-81060b71bfd3b2da",
+      "family": "null",
+      "domain": "energy",
+      "seed": 42
+    }
+  ],
+  "peakWorkerBytes": 106430464,
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "duckdb": "2.0.1",
+    "scikit-learn": "1.10.0",
+    "sqlglot": "30.41.0",
+    "numpy": "2.6.0"
+  },
+  "ranking": {
+    "schema": {
+      "rows": [
+        {
+          "name": "random",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 3.144,
+          "restrictedMean": 4.846,
+          "budgets": [
+            521,
+            567,
+            657,
+            924,
+            968
+          ],
+          "cost": {
+            "median": 36.44,
+            "p95": 151.147
+          },
+          "allMeanMs": 85.339,
+          "fitMs": 0,
+          "rankMs": 0.0077,
+          "seedHits": {
+            "42": 657,
+            "97": 0
+          }
+        },
+        {
+          "name": "deterministic",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 4.01,
+          "restrictedMean": 5.577,
+          "budgets": [
+            4,
+            140,
+            732,
+            902,
+            968
+          ],
+          "cost": {
+            "median": 50.212,
+            "p95": 156.047
+          },
+          "allMeanMs": 89.995,
+          "fitMs": 0,
+          "rankMs": 0.0001,
+          "seedHits": {
+            "42": 732,
+            "97": 0
+          }
+        },
+        {
+          "name": "heuristic",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 3.282,
+          "restrictedMean": 4.963,
+          "budgets": [
+            332,
+            388,
+            747,
+            939,
+            968
+          ],
+          "cost": {
+            "median": 62.044,
+            "p95": 139.386
+          },
+          "allMeanMs": 90.781,
+          "fitMs": 0,
+          "rankMs": 0.0075,
+          "seedHits": {
+            "42": 747,
+            "97": 0
+          }
+        },
+        {
+          "name": "logistic",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 2.241,
+          "restrictedMean": 4.084,
+          "budgets": [
+            518,
+            694,
+            837,
+            966,
+            968
+          ],
+          "cost": {
+            "median": 37.903,
+            "p95": 116.373
+          },
+          "allMeanMs": 76.426,
+          "fitMs": 38.807,
+          "rankMs": 0.0985,
+          "seedHits": {
+            "42": 837,
+            "97": 0
+          }
+        },
+        {
+          "name": "forest",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 1.569,
+          "restrictedMean": 3.518,
+          "budgets": [
+            756,
+            831,
+            919,
+            966,
+            968
+          ],
+          "cost": {
+            "median": 29.078,
+            "p95": 83.609
+          },
+          "allMeanMs": 67.643,
+          "fitMs": 716.666,
+          "rankMs": 1.0829,
+          "seedHits": {
+            "42": 919,
+            "97": 0
+          }
+        },
+        {
+          "name": "boost",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 1.754,
+          "restrictedMean": 3.674,
+          "budgets": [
+            701,
+            802,
+            885,
+            966,
+            968
+          ],
+          "cost": {
+            "median": 29.033,
+            "p95": 102.604
+          },
+          "allMeanMs": 69.291,
+          "fitMs": 1756.025,
+          "rankMs": 0.0848,
+          "seedHits": {
+            "42": 885,
+            "97": 0
+          }
+        },
+        {
+          "name": "fixture-only",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 2.259,
+          "restrictedMean": 4.1,
+          "budgets": [
+            519,
+            685,
+            838,
+            965,
+            968
+          ],
+          "cost": {
+            "median": 37.846,
+            "p95": 116.679
+          },
+          "allMeanMs": 76.775,
+          "fitMs": 32.058,
+          "rankMs": 0.0998,
+          "seedHits": {
+            "42": 838,
+            "97": 0
+          }
+        },
+        {
+          "name": "query-only",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 4.01,
+          "restrictedMean": 5.577,
+          "budgets": [
+            4,
+            140,
+            732,
+            902,
+            968
+          ],
+          "cost": {
+            "median": 57.585,
+            "p95": 160.05
+          },
+          "allMeanMs": 95.324,
+          "fitMs": 32.523,
+          "rankMs": 0.0992,
+          "seedHits": {
+            "42": 732,
+            "97": 0
+          }
+        }
+      ],
+      "weights": {
+        "tables": 0.0,
+        "foreign keys": 0.0,
+        "nullable fraction": -0.0738,
+        "composite groups": 0.0496,
+        "joins": -0.3856,
+        "predicates": -0.6737,
+        "aggregates": -0.2248,
+        "groups": -0.4233,
+        "selects": 0.1361,
+        "cases": 0.0996,
+        "distinct": -0.0211,
+        "left joins": 0.7161,
+        "size": 0.5487,
+        "nulls": -0.0263,
+        "duplicates": 0.1896,
+        "reused parents": -0.187,
+        "boundaries": 0.3283,
+        "empty relations": -0.4699,
+        "negatives": -0.2132,
+        "diversity": 0.5087
+      }
+    },
+    "family": {
+      "rows": [
+        {
+          "name": "random",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 3.144,
+          "restrictedMean": 4.846,
+          "budgets": [
+            521,
+            567,
+            657,
+            924,
+            968
+          ],
+          "cost": {
+            "median": 36.44,
+            "p95": 151.147
+          },
+          "allMeanMs": 85.339,
+          "fitMs": 0,
+          "rankMs": 0.0077,
+          "seedHits": {
+            "42": 657,
+            "97": 0
+          }
+        },
+        {
+          "name": "deterministic",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 4.01,
+          "restrictedMean": 5.577,
+          "budgets": [
+            4,
+            140,
+            732,
+            902,
+            968
+          ],
+          "cost": {
+            "median": 50.212,
+            "p95": 156.047
+          },
+          "allMeanMs": 89.995,
+          "fitMs": 0,
+          "rankMs": 0.0001,
+          "seedHits": {
+            "42": 732,
+            "97": 0
+          }
+        },
+        {
+          "name": "heuristic",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 3.282,
+          "restrictedMean": 4.963,
+          "budgets": [
+            332,
+            388,
+            747,
+            939,
+            968
+          ],
+          "cost": {
+            "median": 62.044,
+            "p95": 139.387
+          },
+          "allMeanMs": 90.781,
+          "fitMs": 0,
+          "rankMs": 0.0075,
+          "seedHits": {
+            "42": 747,
+            "97": 0
+          }
+        },
+        {
+          "name": "logistic",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 2.381,
+          "restrictedMean": 4.203,
+          "budgets": [
+            501,
+            650,
+            826,
+            966,
+            968
+          ],
+          "cost": {
+            "median": 38.842,
+            "p95": 121.348
+          },
+          "allMeanMs": 78.34,
+          "fitMs": 36.823,
+          "rankMs": 0.0983,
+          "seedHits": {
+            "42": 826,
+            "97": 0
+          }
+        },
+        {
+          "name": "forest",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 1.876,
+          "restrictedMean": 3.777,
+          "budgets": [
+            621,
+            749,
+            895,
+            966,
+            968
+          ],
+          "cost": {
+            "median": 32.679,
+            "p95": 95.516
+          },
+          "allMeanMs": 71.506,
+          "fitMs": 707.967,
+          "rankMs": 1.081,
+          "seedHits": {
+            "42": 895,
+            "97": 0
+          }
+        },
+        {
+          "name": "boost",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 2.061,
+          "restrictedMean": 3.933,
+          "budgets": [
+            589,
+            720,
+            865,
+            966,
+            968
+          ],
+          "cost": {
+            "median": 33.839,
+            "p95": 115.848
+          },
+          "allMeanMs": 73.467,
+          "fitMs": 1731.236,
+          "rankMs": 0.0829,
+          "seedHits": {
+            "42": 865,
+            "97": 0
+          }
+        },
+        {
+          "name": "fixture-only",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 2.445,
+          "restrictedMean": 4.257,
+          "budgets": [
+            490,
+            640,
+            814,
+            965,
+            968
+          ],
+          "cost": {
+            "median": 39.303,
+            "p95": 124.316
+          },
+          "allMeanMs": 79.303,
+          "fitMs": 30.703,
+          "rankMs": 0.0982,
+          "seedHits": {
+            "42": 814,
+            "97": 0
+          }
+        },
+        {
+          "name": "query-only",
+          "found": 968,
+          "tried": 1148,
+          "censored": 180,
+          "probes": 4.01,
+          "restrictedMean": 5.577,
+          "budgets": [
+            4,
+            140,
+            732,
+            902,
+            968
+          ],
+          "cost": {
+            "median": 57.585,
+            "p95": 160.05
+          },
+          "allMeanMs": 95.324,
+          "fitMs": 31.778,
+          "rankMs": 0.0985,
+          "seedHits": {
+            "42": 732,
+            "97": 0
+          }
+        }
+      ],
+      "weights": {
+        "tables": 0.0,
+        "foreign keys": 0.0,
+        "nullable fraction": -0.0731,
+        "composite groups": 0.0473,
+        "joins": -0.3906,
+        "predicates": -0.6711,
+        "aggregates": -0.2025,
+        "groups": -0.4197,
+        "selects": 0.1259,
+        "cases": 0.0966,
+        "distinct": -0.0219,
+        "left joins": 0.7325,
+        "size": 0.5692,
+        "nulls": -0.026,
+        "duplicates": 0.1794,
+        "reused parents": -0.1904,
+        "boundaries": 0.3204,
+        "empty relations": -0.4695,
+        "negatives": -0.2178,
+        "diversity": 0.5051
+      }
+    }
+  }
+}
