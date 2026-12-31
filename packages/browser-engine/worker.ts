@@ -1,7 +1,7 @@
 import { Decimal } from './exact.ts'
 import { tables } from './schema'
 import { inspect } from './ast'
-import { sample } from './sample'
+import { plan, targets } from './sample'
 import { open } from './runtime'
 import { property, transform } from './properties'
 import { compare } from './compare'
@@ -28,6 +28,7 @@ async function search(c: Config, replay: boolean) {
     b = meta || inv ? a : inspect(c.candidate)
   const hints = [...a.hints, ...b.hints]
   const analysis = [...a.structure, ...(inv || meta ? [] : b.structure)]
+  const propose = plan(model, targets(model, [...a.facts, ...b.facts]), c)
   const run = await open(model)
   let tested = 0,
     skipped = 0
@@ -80,7 +81,7 @@ async function search(c: Config, replay: boolean) {
     reason: '',
   }
   for (let n = 0; n < (replay ? 1 : c.budget); n++) {
-    const data = c.data && n === 0 ? c.data : sample(model, hints, c, n - (c.data ? 1 : 0))
+    const data = c.data && n === 0 ? c.data : propose(n - (c.data ? 1 : 0))
     const step = evaluate(data)
     if (!step) {
       if (c.data && n === 0) throw Error('Invalid supplied fixture or unmet relation preconditions')

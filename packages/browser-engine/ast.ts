@@ -66,12 +66,34 @@ export function parseInput(sql: string) {
     throw Error('SQL parsing failed. ' + String(e).split('\n').slice(0, 5).join('\n').slice(0, 280))
   }
 }
+export type Observation = { table?: string; column: string; values: string[]; op: string }
+
+function literal(x: import('pgsql-ast-parser').Expr): string[] {
+  switch (x.type) {
+    case 'string':
+    case 'boolean':
+    case 'integer':
+    case 'numeric':
+      return [String(x.value)]
+    case 'cast':
+      return literal(x.operand)
+    case 'list':
+      return x.expressions.flatMap(literal)
+    case 'unary':
+      return x.op === '-' ? literal(x.operand).map((v) => '-' + v) : []
+    default:
+      return []
+  }
+}
+
 export function inspect(sql: string) {
   const ast = parseInput(sql)
   if (ast.length !== 1 || !['select', 'with'].includes(ast[0].type))
     throw Error('Expected one SELECT or nonrecursive WITH')
   const hints: string[] = [],
     structure: string[] = []
+  const facts: Observation[] = []
+  const aliases = new Map<string, string>()
   let size = 0
   function visit(node: unknown) {
     if (!node || typeof node !== 'object') return
@@ -123,6 +145,22 @@ export function inspect(sql: string) {
       throw Error('Unsupported cast')
     if (x.type === 'ref' && /^(current_|today|now|localtime)/i.test(String(x.name)))
       throw Error('Use a deterministic literal')
+    const expr = node as import('pgsql-ast-parser').Expr
+    if (expr.type === 'binary' || expr.type === 'ternary') {
+      const sides =
+        expr.type === 'binary' ? [expr.left, expr.right] : [expr.value, expr.lo, expr.hi]
+      for (const part of sides) {
+        if (part.type !== 'ref') continue
+        facts.push({
+          table: part.table?.name.toLowerCase(),
+          column: part.name.toLowerCase(),
+          op: expr.op,
+          values: sides.flatMap(literal),
+        })
+      }
+    }
+    if (x.type === 'table' && x.name.alias)
+      aliases.set(x.name.alias.toLowerCase(), name(x.name.name))
     if (['integer', 'numeric', 'string'].includes(x.type || '')) hints.push(String(x.value))
     if (x.type === 'table')
       structure.push(
@@ -138,5 +176,6 @@ export function inspect(sql: string) {
     for (const v of Object.values(x)) visit(v)
   }
   visit(ast)
-  return { sql: toSql.statement(ast[0]), hints, structure }
+  for (const fact of facts) if (fact.table) fact.table = aliases.get(fact.table) ?? fact.table
+  return { facts, sql: toSql.statement(ast[0]), hints, structure }
 }

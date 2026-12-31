@@ -9,6 +9,8 @@ export type Config = {
   ddl: string
   reference: string
   candidate: string
+  profile?: 'realistic' | 'edge'
+  domains?: Record<string, Cell[]>
   seed: number
   budget: number
   rows: number
