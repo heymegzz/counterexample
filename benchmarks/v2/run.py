@@ -1,5 +1,3 @@
-from counterexample.priority import features, query_features
-
 """Read only unlabeled inputs until all schedules have been executed."""
 
 import hashlib
@@ -13,6 +11,7 @@ from pathlib import Path
 import duckdb
 from counterexample.generate import generate
 from counterexample.plan import bindings, observations
+from counterexample.priority import features, query_features
 from counterexample.reduce import minimize
 from counterexample.schema import schema
 from counterexample.search import compare
